@@ -2,227 +2,326 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
 <title>US Market Heat Dashboard</title>
 <style>
-.viz-root{color-scheme:light;--bg:#f7f7f5;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e6;--axis:#bdbdbd;
---series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--shade:#efefef;
---good:#0aac23;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;--chip:#f0f0ee}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--bg:#111111;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#4a4a4a;
---series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--shade:#262626;--chip:#242424}}
-:root[data-theme="dark"] .viz-root{color-scheme:dark;--bg:#111111;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#4a4a4a;
---series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--shade:#262626;--chip:#242424}
+.viz-root{color-scheme:light;--bg:#f4f4f2;--surface-1:#ffffff;--surface-2:#fafaf8;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e6;--axis:#bdbdbd;--track:#ececea;
+--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--shade:#ececec;
+--good:#0aac23;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;--chip:#efefed;--low:#9dc8f7}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--bg:#0f0f0f;--surface-1:#191919;--surface-2:#1e1e1e;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#4a4a4a;--track:#2a2a2a;
+--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--shade:#242424;--chip:#262626;--low:#1b64be}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--bg:#0f0f0f;--surface-1:#191919;--surface-2:#1e1e1e;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#4a4a4a;--track:#2a2a2a;
+--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--shade:#242424;--chip:#262626;--low:#1b64be}
 *{box-sizing:border-box}
-body{margin:0}
-.viz-root{background:var(--bg);color:var(--text-primary);font:14px/1.55 -apple-system,"Segoe UI","Malgun Gothic",sans-serif;min-height:100vh}
-header{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid var(--grid);background:var(--surface-1);position:sticky;top:0;z-index:5}
-header h1{font-size:17px;margin:0}
-nav{display:flex;gap:4px}
-nav button{border:0;background:none;color:var(--text-secondary);font:inherit;padding:6px 10px;border-radius:6px;cursor:pointer}
-nav button.on{background:var(--chip);color:var(--text-primary);font-weight:600}
-.meta{color:var(--text-secondary);font-size:12px;margin-left:auto}
-main{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
-.card{background:var(--surface-1);border:1px solid var(--grid);border-radius:10px;padding:16px 18px;margin-bottom:16px}
-.card h2{font-size:15px;margin:0 0 10px}
-.grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1.1fr 1fr}
-@media (max-width:860px){.g3,.g2{grid-template-columns:1fr}}
-.tile .label{color:var(--text-secondary);font-size:12px}
-.tile .num{font-size:40px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
-.tile .sub{color:var(--text-secondary);font-size:12px}
-.bar{height:8px;background:var(--chip);border-radius:4px;margin:8px 0 4px;position:relative}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
-.headline{font-size:15px}
-.note{color:var(--text-secondary);font-size:13px}
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 7px;border-radius:10px;background:var(--chip);color:var(--text-primary);white-space:nowrap}
-.chip .dot{width:7px;height:7px;border-radius:50%}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
-th{color:var(--text-secondary);font-weight:500;font-size:12px;cursor:pointer;user-select:none}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
-tr.row:hover{background:var(--chip);cursor:pointer}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-select,input{font:inherit;padding:5px 8px;border:1px solid var(--grid);border-radius:6px;background:var(--surface-1);color:var(--text-primary)}
-svg text{fill:var(--text-secondary);font-size:11px}
-.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--axis);border-radius:6px;padding:6px 9px;font-size:12px;display:none;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--text-secondary);margin:4px 0 6px}
+body{margin:0;-webkit-text-size-adjust:100%}
+.viz-root{background:var(--bg);color:var(--text-primary);font:14px/1.55 -apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:var(--surface-1);border-bottom:1px solid var(--grid);padding:10px 16px 0;padding-top:max(10px,env(safe-area-inset-top))}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{font-size:16px;margin:0;white-space:nowrap}
+.meta{color:var(--text-secondary);font-size:11.5px;margin-left:auto;text-align:right;line-height:1.3}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
+nav::-webkit-scrollbar{display:none}
+nav button{border:0;background:none;color:var(--text-secondary);font:inherit;font-size:14px;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--text-primary);font-weight:650;border-bottom-color:var(--series-1)}
+main{max-width:1180px;margin:0 auto;padding:16px 16px 72px}
+.card{background:var(--surface-1);border:1px solid var(--grid);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 4px}
+.card .sub{color:var(--text-secondary);font-size:12.5px;margin:0 0 10px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+@media (max-width:820px){.g2{grid-template-columns:1fr}}
+.note{color:var(--text-secondary);font-size:12.5px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--text-primary);white-space:nowrap;line-height:1.6}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.btn{border:1px solid var(--grid);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer;min-height:32px}
+.btn.on{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px;align-items:center}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.gauge{text-align:center}
+.gauge svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.gauge .gl{margin-top:-4px}
+.quad-badge{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.quad-badge b{font-size:20px}
+.headline{font-size:14.5px;margin:6px 0 0}
+.bgline{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+.bgline .bar{flex:1}
+.bar{position:relative;height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.pbar{position:relative;height:18px}
+.pbar .trk{position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:var(--track)}
+.pbar .tick{position:absolute;top:4px;width:1px;height:10px;background:var(--axis)}
+.pbar .mk{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--surface-1);box-shadow:0 0 0 1px var(--axis)}
+.axis-h{font-size:12px;font-weight:650;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 4px}
+.irow{display:grid;grid-template-columns:minmax(0,1.3fr) 38px minmax(90px,1.4fr) 240px;gap:12px;align-items:center;padding:9px 4px;border-top:1px solid var(--grid);cursor:pointer}
+.irow:hover{background:var(--surface-2)}
+.irow .nm{font-weight:600;font-size:13.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.irow .nm small{display:block;font-weight:400;color:var(--text-secondary);font-size:11.5px}
+.irow .pv{font-variant-numeric:tabular-nums;font-weight:650;text-align:right;font-size:15px}
+.irow .st{display:flex;gap:5px;justify-content:flex-end;align-items:center}
+.sd{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+@media (max-width:560px){.irow{grid-template-columns:minmax(0,1fr) 30px 32%;gap:8px}.irow .st{grid-column:1/-1;justify-content:flex-start;margin-top:-4px}.irow .spk{display:none}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);margin:2px 0 6px;align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:5px}
-.legend i{width:14px;height:2px;display:inline-block}
-.spark{display:block}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.chart svg{display:block;touch-action:pan-y}
+svg text{fill:var(--text-secondary);font-size:11px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--axis);border-radius:8px;padding:7px 10px;font-size:12.5px;display:none;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:260px}
+.qb{display:grid;grid-template-columns:92px 1fr 46px;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.qb .lab small{display:block;color:var(--text-secondary);font-size:11px}
+.qb .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.qb .barw{position:relative;height:16px;background:var(--track);border-radius:4px}
+.qb .barw i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.qb .barw .base{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text-primary)}
+.qb.cur .lab{font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.dcard{border:1px solid var(--grid);border-radius:12px;padding:12px;background:var(--surface-2)}
+.dcard .big{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--text-secondary);font-weight:500;font-size:12px}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--grid);border-radius:8px;background:var(--surface-1);color:var(--text-primary);min-height:34px}
+input[type=range]{accent-color:var(--series-1)}
 .warn{border-left:3px solid var(--warning);padding-left:10px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;background:var(--surface-1);border-radius:16px 16px 0 0;z-index:21;padding:14px 16px 32px;display:none;max-width:900px;margin:0 auto;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--axis);margin:0 auto 10px}
+.sheet .close{float:right}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+.kv div{background:var(--surface-2);border:1px solid var(--grid);border-radius:10px;padding:8px 10px}
+.kv b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.kv span{font-size:11.5px;color:var(--text-secondary)}
 a{color:var(--series-1)}
-.btn{border:1px solid var(--grid);background:var(--surface-1);color:var(--text-primary);border-radius:6px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="viz-root">
 <header>
-  <h1>US Market Heat Dashboard</h1>
+  <div class="top"><h1>US Market Heat</h1><span class="meta" id="meta"></span><button class="btn" id="theme" aria-label="theme">◐</button></div>
   <nav id="nav"></nav>
-  <span class="meta" id="meta"></span>
-  <button class="btn" id="theme" title="theme">◐</button>
 </header>
 <main id="main"></main>
+<div class="sheet-bg" id="sheetbg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="tip" id="tip"></div>
 </div>
 <script src="data.js"></script>
 <script>
 const D = window.DATA, $ = s => document.querySelector(s), tip = $('#tip');
-const css = v => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
-const PAGES = [['overview','Overview'],['indicators','Indicators'],['daily','Daily readings'],['method','Methodology']];
-let page = location.hash.slice(1) || 'overview', detail = null;
-const fmt = (x,d=1)=> x==null?'–':Number(x).toFixed(d);
-const STATUS = {Fresh:['good','✓'],Lagged:['warning','!'],Stale:['critical','✕'],'No data':['critical','✕'],
-  'OOS confirmed':['good','✓'],Mixed:['warning','~'],'Not confirmed':['serious','✕'],'Not tested':['serious','–']};
-function chip(t, kind){ if(kind){return `<span class="chip"><span class="dot" style="background:var(--${kind})"></span>${t}</span>`}
-  const s=STATUS[t]; return s?`<span class="chip"><span class="dot" style="background:var(--${s[0]})"></span>${s[1]} ${t}</span>`:`<span class="chip">${t}</span>` }
+const PAGES = [['overview','Overview'],['indicators','Indicators'],['daily','Daily'],['method','Methodology']];
+let page = location.hash.slice(1) || 'overview';
+const mobile = () => innerWidth < 600;
+let histFrom = null, mapSpan = '24', showPeaks = true, cut = +(localStorage.getItem('cutoff')||70);
+let fAxis = '', fRole = '', sortKey = 'axis';
+const fmt = (x,d=1)=> x==null||isNaN(x)?'–':Number(x).toFixed(d);
+const STATUS = {Fresh:'good',Lagged:'warning',Stale:'critical','No data':'critical','OOS confirmed':'good',Mixed:'warning','Not confirmed':'serious','Not tested':'serious'};
+function chip(t, kind){ kind = kind || STATUS[t]; return kind ? `<span class="chip"><span class="dot" style="background:var(--${kind})"></span>${t}</span>` : `<span class="chip">${t}</span>` }
 function level(p){ if(p==null) return ['–',null]; if(p>=90) return ['Extreme','critical']; if(p>=70) return ['Elevated','serious']; if(p>=30) return ['Normal',null]; return ['Low',null] }
-function showTip(e, html){ tip.innerHTML=html; tip.style.display='block'; const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8); tip.style.left=x+'px'; tip.style.top=(e.clientY+14)+'px' }
+function lvColor(p, risk=true){ const k = risk ? level(p)[1] : null; return k ? `var(--${k})` : (p!=null && p<30 ? 'var(--low)' : 'var(--axis)') }
+function showTip(e, html){ tip.innerHTML=html; tip.style.display='block'; const x=Math.max(8, Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8)); let y=e.clientY+16; if(y+tip.offsetHeight>innerHeight-8) y=e.clientY-tip.offsetHeight-12; tip.style.left=x+'px'; tip.style.top=y+'px' }
 function hideTip(){ tip.style.display='none' }
+addEventListener('scroll', hideTip, {passive:true});
 
 function nav(){ $('#nav').innerHTML = PAGES.map(([k,l])=>`<button class="${k===page?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
-  $('#meta').textContent = `Data as of ${D.as_of.slice(0,7)} · built ${D.built.replace('T',' ')}` }
-function go(p){ page=p; detail=null; location.hash=p; render() }
+  $('#meta').innerHTML = `Data ${D.as_of.slice(0,7)}<br>updated ${D.built.slice(5,16).replace('T',' ')}` }
+function go(p){ page=p; location.hash=p; render(); scrollTo(0,0) }
 
-/* ---------- line chart: one axis (0–100 percentile or raw), crosshair tooltip ---------- */
+/* gauge: semicircle 0–100 percentile; status colour only at 70+ with label */
+function gauge(label, v, sub){
+  const R=80, cx=100, cy=100, a = p => Math.PI*(1-p/100), pt = p => [cx+R*Math.cos(a(p)), cy-R*Math.sin(a(p))];
+  const arc = (p0,p1,col,w) => { const [x0,y0]=pt(p0),[x1,y1]=pt(p1); return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}"/>` };
+  const [lv,k] = level(v);
+  let g = arc(0,100,'var(--track)',16);
+  if(v!=null) g += arc(0, Math.max(0.5,v), k?`var(--${k})`:'var(--series-1)', 16);
+  const [t0x,t0y]=pt(cut), [t1x,t1y]=[cx+(R+12)*Math.cos(a(cut)), cy-(R+12)*Math.sin(a(cut))];
+  g += `<line x1="${t0x}" y1="${t0y}" x2="${t1x}" y2="${t1y}" stroke="var(--text-secondary)" stroke-width="1.5"/>`;
+  const [nx,ny] = pt(v??0);
+  g += `<circle cx="${nx}" cy="${ny}" r="9" fill="var(--surface-1)" stroke="var(--text-primary)" stroke-width="2.5"/>`;
+  g += `<text x="${cx}" y="${cy-12}" text-anchor="middle" style="font-size:40px;font-weight:700;fill:var(--text-primary)">${fmt(v,0)}</text>`;
+  g += `<text x="${cx-R}" y="${cy+16}" text-anchor="middle">0</text><text x="${cx+R}" y="${cy+16}" text-anchor="middle">100</text>`;
+  return `<div class="gauge"><svg viewBox="0 0 200 120" role="img" aria-label="${label} ${fmt(v,0)}"><text x="100" y="12" text-anchor="middle" style="font-size:14px;font-weight:650;fill:var(--text-primary)">${label}</text>${g}</svg>
+    <div class="gl">${k?chip(lv,k):chip(lv)}</div><div class="note" style="margin-top:4px">${sub}</div></div>` }
+
+function pbar(p, risk=true){ if(p==null) return '<span class="note">–</span>';
+  return `<div class="pbar"><div class="trk"></div><div class="tick" style="left:${cut}%"></div><div class="mk" style="left:${p}%;background:${lvColor(p,risk)}"></div></div>` }
+
+/* line chart with crosshair, mouse + touch */
 function lineChart(el, rows, series, opt={}){
-  const W = el.clientWidth || 800, H = opt.h || 260, m = {l:44,r:14,t:10,b:24};
-  const xs = rows.map(r=>r[0]); const n = xs.length;
+  const W = el.clientWidth || 340, H = opt.h || (mobile()?200:260), m = {l:34,r:8,t:10,b:22};
+  const xs = rows.map(r=>r[0]); const n = xs.length; if(n<2){ el.innerHTML='<p class="note">자료 없음</p>'; return }
   let lo = opt.min, hi = opt.max;
-  if(lo==null||hi==null){ const v=[]; series.forEach(s=>rows.forEach(r=>{ if(r[s.i]!=null) v.push(r[s.i]) })); lo=Math.min(...v); hi=Math.max(...v); const pad=(hi-lo)*.05||1; lo-=pad; hi+=pad }
-  const X = i => m.l + i*(W-m.l-m.r)/Math.max(1,n-1), Y = v => m.t + (hi-v)*(H-m.t-m.b)/(hi-lo);
+  if(lo==null||hi==null){ const v=[]; series.forEach(s=>rows.forEach(r=>{ if(r[s.i]!=null) v.push(r[s.i]) })); lo=Math.min(...v); hi=Math.max(...v); const pad=(hi-lo)*.06||1; lo-=pad; hi+=pad }
+  const X = i => m.l + i*(W-m.l-m.r)/(n-1), Y = v => m.t + (hi-v)*(H-m.t-m.b)/(hi-lo);
   const idx = {}; xs.forEach((x,i)=>idx[x]=i);
   let g = '';
-  (opt.events||[]).forEach(e=>{ const a=idx[e.peak], b=idx[e.trough]; if(a!=null&&b!=null) g+=`<rect x="${X(a)}" y="${m.t}" width="${Math.max(2,X(b)-X(a))}" height="${H-m.t-m.b}" fill="var(--shade)"/>` });
-  const ticks = opt.ticks || 5;
-  for(let k=0;k<=ticks;k++){ const v=lo+(hi-lo)*k/ticks; g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${Math.abs(hi-lo)>20?v.toFixed(0):v.toFixed(2)}</text>` }
+  (opt.events||[]).forEach(e=>{ let a=idx[e.peak], b=idx[e.trough]; if(a==null&&e.peak<xs[0]&&e.trough>=xs[0]) a=0; if(a!=null&&b!=null) g+=`<rect x="${X(a)}" y="${m.t}" width="${Math.max(2,X(b)-X(a))}" height="${H-m.t-m.b}" fill="var(--shade)"/>` });
+  (opt.bands||[]).forEach(b=>{ g+=`<rect x="${m.l}" y="${Y(b.to)}" width="${W-m.l-m.r}" height="${Y(b.from)-Y(b.to)}" fill="${b.c}" opacity="${b.o||.08}"/>` });
+  for(let k=0;k<=4;k++){ const v=lo+(hi-lo)*k/4; g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-5}" y="${Y(v)+4}" text-anchor="end">${Math.abs(hi-lo)>20?v.toFixed(0):Math.abs(hi-lo)>2?v.toFixed(1):v.toFixed(2)}</text>` }
   (opt.hlines||[]).forEach(h=>{ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(h.v)}" y2="${Y(h.v)}" stroke="var(--axis)" stroke-dasharray="4 4"/><text x="${W-m.r}" y="${Y(h.v)-4}" text-anchor="end">${h.label}</text>` });
-  const step = Math.max(1, Math.round(n/8)); let last='';
-  for(let i=0;i<n;i+=step){ const yr=xs[i].slice(0,4); if(yr!==last){ g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${yr}</text>`; last=yr } }
+  const years = [...new Set(xs.map(x=>x.slice(0,4)))], ystep = Math.max(1, Math.ceil(years.length/(mobile()?4:7)));
+  years.forEach((y,k)=>{ if(k%ystep) return; const i=xs.findIndex(x=>x.startsWith(y)); if(i>=0) g+=`<text x="${X(i)}" y="${H-5}" text-anchor="middle">${y}</text>` });
   series.forEach(s=>{ let d='', pen=false; rows.forEach((r,i)=>{ const v=r[s.i]; if(v==null){pen=false;return} d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1); pen=true });
-    g+=`<path d="${d}" fill="none" stroke="var(${s.c})" stroke-width="2" stroke-linejoin="round"/>` });
-  g+=`<line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--axis)" visibility="hidden"/>`;
-  el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${opt.label||'chart'}">${g}<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent"/></svg>`;
-  const svg = el.querySelector('svg'), xh = svg.querySelector('#xh');
-  svg.addEventListener('mousemove', e=>{ const b=svg.getBoundingClientRect(); const i=Math.round((e.clientX-b.left-m.l)/(W-m.l-m.r)*(n-1)); if(i<0||i>=n){hideTip();xh.setAttribute('visibility','hidden');return}
+    g+=`<path d="${d}" fill="none" stroke="var(${s.c})" stroke-width="${s.w||2}" stroke-linejoin="round" opacity="${s.o||1}"/>` });
+  series.forEach(s=>{ if(s.o) return; const v=rows[n-1][s.i]; if(v!=null) g+=`<circle cx="${X(n-1)}" cy="${Y(v)}" r="4" fill="var(${s.c})" stroke="var(--surface-1)" stroke-width="2"/>` });
+  g+=`<line class="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--axis)" visibility="hidden"/>`;
+  el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${opt.label||'chart'}">${g}<rect x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent"/></svg>`;
+  const svg = el.querySelector('svg'), xh = svg.querySelector('.xh');
+  const move = e => { const b=svg.getBoundingClientRect(); const i=Math.round((e.clientX-b.left-m.l)/(W-m.l-m.r)*(n-1)); if(i<0||i>=n){hideTip();xh.setAttribute('visibility','hidden');return}
     xh.setAttribute('x1',X(i)); xh.setAttribute('x2',X(i)); xh.setAttribute('visibility','visible');
-    showTip(e, `<b>${xs[i]}</b><br>`+series.map(s=>`<span style="color:var(${s.c})">━</span> ${s.name}: ${fmt(rows[i][s.i], s.d??1)}`).join('<br>')) });
-  svg.addEventListener('mouseleave', ()=>{ hideTip(); xh.setAttribute('visibility','hidden') });
+    showTip(e, `<b>${xs[i]}</b><br>`+series.map(s=>`<span style="color:var(${s.c})">●</span> ${s.name}: <b>${fmt(rows[i][s.i], s.d??1)}</b>`).join('<br>')) };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', ()=>{ hideTip(); xh.setAttribute('visibility','hidden') });
 }
 
+/* Heat × Stress map */
+function quadOf(h,s){ if(h==null||s==null) return null; return h>=cut ? (s>=cut?'과열·긴장':'과열·평온') : (s>=cut?'냉각·패닉':'중립') }
+const QDESC = {'과열·긴장':'버블 붕괴 초입 가능','과열·평온':'버블 진행 가능','냉각·패닉':'투매·위기 국면','중립':'뚜렷한 신호 없음'};
 function quadMap(el){
-  const W = Math.min(el.clientWidth||420, 460), H = W, m = {l:40,r:12,t:12,b:34}, c = cut;
+  const W = Math.min(el.clientWidth||340, 480), H = W, m = {l:30,r:8,t:8,b:30}, c = cut;
   const X = v => m.l + v*(W-m.l-m.r)/100, Y = v => m.t + (100-v)*(H-m.t-m.b)/100;
   const raw = D.composite.filter(r=>r[1]!=null&&r[2]!=null);
-  const smooth = mapSpan==='all' ? 12 : 1;   // full history: trailing 12-month mean so the path stays readable
+  const smooth = mapSpan==='all' ? 12 : 1;
   const all = smooth===1 ? raw : raw.map((r,i)=>{ const w=raw.slice(Math.max(0,i-smooth+1),i+1); const o=[...r]; o[1]=w.reduce((a,b)=>a+b[1],0)/w.length; o[2]=w.reduce((a,b)=>a+b[2],0)/w.length; o.ma=true; return o });
-  const span = mapSpan==='all' ? all.length : +mapSpan;
-  const trail = all.slice(-span);
+  const span = mapSpan==='all' ? all.length : +mapSpan, trail = all.slice(-span), cq = quadOf(D.current.heat, D.current.stress);
   let g = '';
   [[0,c,c,100,'냉각·패닉'],[c,100,c,100,'과열·긴장'],[0,c,0,c,'중립'],[c,100,0,c,'과열·평온']].forEach(([x0,x1,y0,y1,l])=>{
-    g+=`<rect x="${X(x0)}" y="${Y(y1)}" width="${X(x1)-X(x0)}" height="${Y(y0)-Y(y1)}" fill="${l===quadOf(D.current.heat,D.current.stress)?'var(--chip)':'transparent'}" stroke="var(--grid)"/>
-    <text x="${(X(x0)+X(x1))/2}" y="${(Y(y0)+Y(y1))/2}" text-anchor="middle">${l}</text>` });
-  for(const v of [0,50,100]){ g+=`<text x="${X(v)}" y="${H-16}" text-anchor="middle">${v}</text><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>` }
-  g+=`<text x="${(m.l+W-m.r)/2}" y="${H-2}" text-anchor="middle">Heat →</text><text x="12" y="${(m.t+H-m.b)/2}" transform="rotate(-90 12 ${(m.t+H-m.b)/2})" text-anchor="middle">Stress →</text>`;
-  const pts = [];
-  // whole selected period as one connected trajectory; opacity and width grow from oldest to newest month
-  const n = trail.length, op = i => n<2 ? 1 : (n>200?0.06:0.12) + (n>200?0.89:0.83)*Math.pow(i/(n-1), n>200?3:1.5), sw = i => n>120 ? 0.8 + 1.2*i/(n-1) : 1.5;
+    const tint = l==='과열·긴장'?'var(--critical)':l==='냉각·패닉'?'var(--serious)':l==='과열·평온'?'var(--warning)':'transparent';
+    g+=`<rect x="${X(x0)}" y="${Y(y1)}" width="${X(x1)-X(x0)}" height="${Y(y0)-Y(y1)}" fill="${tint}" opacity="${l===cq?.16:.07}" stroke="var(--grid)"/>`;
+    const tx = x0===0 ? X(x0)+6 : X(x1)-6, anchor = x0===0?'start':'end', ty = y1===100 ? Y(y1)+15 : Y(y0)-7;
+    g+=`<text x="${tx}" y="${ty}" text-anchor="${anchor}" style="font-weight:${l===cq?700:400};fill:${l===cq?'var(--text-primary)':'var(--text-secondary)'}">${l}</text>` });
+  for(const v of [0,50,100]){ g+=`<text x="${X(v)}" y="${H-14}" text-anchor="middle">${v}</text>`; if(v) g+=`<text x="${m.l-4}" y="${Y(v)+4}" text-anchor="end">${v}</text>` }
+  g+=`<text x="${(m.l+W-m.r)/2}" y="${H-1}" text-anchor="middle">Heat →</text><text x="10" y="${(m.t+H-m.b)/2}" transform="rotate(-90 10 ${(m.t+H-m.b)/2})" text-anchor="middle">Stress →</text>`;
+  const pts = [], n = trail.length, op = i => n<2 ? 1 : (n>200?0.06:0.15) + (n>200?0.89:0.8)*Math.pow(i/(n-1), n>200?3:1.5), sw = i => n>120 ? 0.8+1.4*i/(n-1) : 1.8;
   for(let i=1;i<n;i++){ const p=trail[i-1], r=trail[i]; g+=`<line x1="${X(p[1]).toFixed(1)}" y1="${Y(p[2]).toFixed(1)}" x2="${X(r[1]).toFixed(1)}" y2="${Y(r[2]).toFixed(1)}" stroke="var(--series-1)" stroke-width="${sw(i).toFixed(2)}" stroke-linecap="round" opacity="${op(i).toFixed(3)}"/>` }
-  trail.slice(0,-1).forEach((r,i)=>{ pts.push(r); g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="${n>120?2.2:3.5}" fill="var(--series-1)" opacity="${op(i).toFixed(3)}"/>` });
+  trail.slice(0,-1).forEach((r,i)=>{ pts.push(r); g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="${n>120?2.2:3.2}" fill="var(--series-1)" opacity="${op(i).toFixed(3)}"/>` });
   if(showPeaks){ const byM={}; all.forEach(r=>byM[r[0]]=r);
     D.events.forEach(e=>{ const [y,mo]=e.peak.split('-').map(Number); const pm = mo===1?`${y-1}-12`:`${y}-${String(mo-1).padStart(2,'0')}`; const r=byM[pm]; if(!r||r[0]<trail[0][0]) return;
-      pts.push(Object.assign([...r],{peak:e})); g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="6" fill="none" stroke="var(--series-2)" stroke-width="2"/><text x="${X(r[1])>W-50?X(r[1])-9:X(r[1])+9}" y="${Y(r[2])-6}" text-anchor="${X(r[1])>W-50?'end':'start'}" style="fill:var(--text-primary)">${e.peak.slice(0,4)}</text>` }) }
-  { const r=trail[n-1]; pts.push(r); const right=X(r[1])>W-60; g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="7" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><text x="${right?X(r[1])-10:X(r[1])+10}" y="${Y(r[2])+18}" text-anchor="${right?'end':'start'}" style="fill:var(--text-primary);font-weight:600">${r[0]}</text>` }
-  el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Heat by Stress map">${g}</svg>`;
-  el.querySelectorAll('circle').forEach(cn=>{ cn.addEventListener('mousemove',e=>{ const r=pts[+cn.dataset.i]; showTip(e,`<b>${r[0]}</b>${r.peak?' · 20% 하락 직전 달 (peak '+r.peak.peak+', '+fmt(r.peak.depth*100,0)+'%)':''}<br>Heat ${fmt(r[1],0)} · Stress ${fmt(r[2],0)}${r.ma?' (12개월 평균)':''}`)}); cn.addEventListener('mouseleave',hideTip) });
+      pts.push(Object.assign([...r],{peak:e})); const right=X(r[1])>W-46;
+      g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="6" fill="none" stroke="var(--series-2)" stroke-width="2"/><text x="${right?X(r[1])-9:X(r[1])+9}" y="${Y(r[2])-6}" text-anchor="${right?'end':'start'}" style="fill:var(--text-primary);font-size:10.5px">${e.peak.slice(0,4)}</text>` }) }
+  { const r=trail[n-1]; pts.push(r); const right=X(r[1])>W-70; g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="8" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2.5"/><text x="${right?X(r[1])-12:X(r[1])+12}" y="${Y(r[2])+18}" text-anchor="${right?'end':'start'}" style="fill:var(--text-primary);font-weight:700">now</text>` }
+  el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Heat by Stress map" style="display:block;margin:0 auto">${g}</svg>`;
+  el.querySelectorAll('circle').forEach(cn=>{ const f=e=>{ const r=pts[+cn.dataset.i]; showTip(e,`<b>${r[0]}</b>${r.peak?' · 20% 하락 직전 (peak '+r.peak.peak+', '+fmt(r.peak.depth*100,0)+'%)':''}<br>Heat ${fmt(r[1],0)} · Stress ${fmt(r[2],0)}${r.ma?' (12개월 평균)':''}`) }; cn.addEventListener('pointermove',f); cn.addEventListener('pointerdown',f); cn.addEventListener('pointerleave',hideTip) });
 }
 
-function spark(vals, w=140, h=30){
-  const v = vals.filter(x=>x!=null); if(!v.length) return ''; const lo=Math.min(...v), hi=Math.max(...v);
-  const d = vals.map((x,i)=>(i?'L':'M')+(i*w/(vals.length-1)).toFixed(1)+' '+(h-2-(x-lo)/(hi-lo||1)*(h-4)).toFixed(1)).join('');
-  return `<svg class="spark" width="${w}" height="${h}"><path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="1.5"/></svg>` }
-
-function tile(label, v, sub){ const [lv,k]=level(v); return `<div class="card tile"><div class="label">${label}</div><div class="num">${fmt(v,0)}</div>
-  <div class="bar"><i style="width:${v}%;background:var(--series-1)"></i></div><div class="sub">historical percentile · ${k?chip(lv,k):lv} · ${sub}</div></div>` }
-
-let histFrom='0000', mapSpan='24', showPeaks=true, cut=+(localStorage.getItem('cutoff')||70);
-function quadOf(h,s){ if(h==null||s==null) return null; return h>=cut ? (s>=cut?'과열·긴장':'과열·평온') : (s>=cut?'냉각·패닉':'중립') }
 function quadStats(){
   const Q = {}; const add=(k,r)=>{ const o=Q[k]||(Q[k]={months:0,r:[],d:[],v:[]}); o.months++; if(r[4]!=null)o.r.push(r[4]); if(r[5]!=null)o.d.push(r[5]); if(r[6]!=null)o.v.push(r[6]) };
   D.composite.forEach(r=>{ if(r[0]<'1960') return; const k=quadOf(r[1],r[2]); if(!k) return; add(k,r); add('전체',r) });
   const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null, med=a=>{ if(!a.length) return null; const b=[...a].sort((x,y)=>x-y); return b[Math.floor(b.length/2)] };
   const out={}; for(const k of ['과열·긴장','과열·평온','냉각·패닉','중립','전체']){ const o=Q[k]||{months:0,r:[],d:[],v:[]}; out[k]={months:o.months,R12:mean(o.r),DD24:mean(o.d),vol:med(o.v)} } return out }
-function setCut(v){ cut=+v; localStorage.setItem('cutoff', cut); overview() }
+function setCut(v){ cut=+v; localStorage.setItem('cutoff', cut); render() }
+
+/* Overview */
 function overview(){
-  const c = D.current, q = quadStats(), cq = quadOf(c.heat, c.stress);
-  const qrows = ['과열·긴장','과열·평온','냉각·패닉','중립','전체'].map(k=>`<tr><td>${k}${k===cq?' ◀ 현재':''}</td><td class="n">${q[k].months}</td><td class="n">${q[k].DD24==null?'–':fmt(q[k].DD24*100,1)+'%'}</td><td class="n">${q[k].R12==null?'–':fmt(q[k].R12*100,1)+'%'}</td><td class="n">${q[k].vol==null?'–':fmt(q[k].vol*100,1)+'%'}</td></tr>`).join('');
-  const head = `${D.as_of.slice(0,7)} 기준 '${cq}' 분면입니다 (Heat ${fmt(c.heat,0)}, Stress ${fmt(c.stress,0)}). 1960년 이후 이 분면에 있던 ${q[cq].months}개월 가운데 24개월 안에 20% 이상 하락이 온 비율은 ${q[cq].DD24==null?'–':fmt(q[cq].DD24*100,0)}%였고, 전체 평균은 ${fmt(q['전체'].DD24*100,0)}%입니다.`;
+  const c = D.current, q = quadStats(), cq = quadOf(c.heat, c.stress), base = q['전체'].DD24;
+  const core = D.indicators.filter(d=>d.role==='Core');
+  const ratio = q[cq].DD24!=null && base ? q[cq].DD24/base : null;
+  const QS = ['과열·긴장','과열·평온','냉각·패닉','중립'], maxDD = Math.max(...QS.map(k=>q[k].DD24||0), base);
+  if(histFrom==null) histFrom = mobile() ? '2006' : '1960';
   $('#main').innerHTML = `
-  <div class="card"><div class="headline">${head}</div>
-    ${D.notes.map(n=>`<div class="note">· ${n}</div>`).join('')}
-    <div class="filters" style="margin-top:10px;align-items:center"><label for="cut"><b>Quadrant cutoff</b></label>
-      <input id="cut" type="range" min="50" max="95" step="5" value="${cut}" oninput="document.getElementById('cutv').textContent=this.value" onchange="setCut(this.value)" style="width:200px">
-      <b id="cutv">${cut}</b> <button class="btn" onclick="setCut(70)">기본값 70</button></div>
-    <div class="note warn">기본값 70은 Phase 4 설계값입니다. 다른 값의 분면 통계는 같은 기간을 다시 나눈 표본 내 결과입니다. Stress 점수는 위기 상태를 함께 보여 주는 지표이며, 변동성 예측력은 확인되지 않았습니다.</div></div><div class="grid g3">${tile('Heat', c.heat, 'CAPE, industry run-up, credit boom, BSADF')}${tile('Stress', c.stress, 'trend break, avg correlation, OFR FSI, NFCI, EBP, RV')}${tile('Background', c.background, 'bear regime prob, near-term forward spread')}</div>
+  <div class="card">
+    <div class="hero">${gauge('Heat', c.heat, '과열 · valuation, run-up, credit')}${gauge('Stress', c.stress, '패닉 · trend, correlation, FSI')}</div>
+    <div class="quad-badge"><span class="note">Quadrant</span><b>${cq}</b>${chip(QDESC[cq])}</div>
+    <div class="headline">1960년 이후 이 분면에 있던 <b>${q[cq].months}개월</b> 가운데 24개월 안에 20% 이상 하락이 온 비율은 <b>${fmt(q[cq].DD24*100,0)}%</b>로, 전체 평균 ${fmt(base*100,0)}%의 <b>${fmt(ratio,1)}배</b>입니다.</div>
+    ${D.notes.map(n=>`<div class="note" style="margin-top:6px">· ${n}</div>`).join('')}
+    <div class="bgline"><span>Background</span><div class="bar"><span class="fill" style="width:${c.background}%;background:${lvColor(c.background)}"></span></div><b>${fmt(c.background,0)}</b></div>
+    <div class="note" style="margin-top:2px">bear regime probability, near-term forward spread · 게이지 눈금선은 cutoff ${cut}</div>
+  </div>
+
+  <div class="card"><h2>Core indicators</h2><p class="sub">점은 각 지표의 historical percentile이고 세로 눈금은 cutoff ${cut}입니다. 누르면 상세가 열립니다.</p>
+    ${core.map(irow).join('')}
+    <div style="margin-top:10px"><button class="btn" onclick="go('indicators')">23개 지표 모두 보기 →</button></div></div>
+
   <div class="grid g2">
     <div class="card"><h2>Heat × Stress map</h2>
-      <div class="filters">${[['24','24개월'],['60','5년'],['120','10년'],['all','전체 ('+D.composite[0][0].slice(0,4)+'–)']].map(([k,l])=>`<button class="btn" style="${mapSpan===k?'font-weight:700':''}" onclick="mapSpan='${k}';overview()">${l}</button>`).join('')}
-        <label class="note"><input type="checkbox" ${showPeaks?'checked':''} onchange="showPeaks=this.checked;overview()"> 과거 20% 하락 직전 달 표시</label></div>
-      <p class="note" style="margin:0 0 6px">선은 고른 기간의 월별 궤적입니다. 오래된 달일수록 흐리고 최근 달일수록 진하며, 큰 점이 현재입니다. 전체 기간은 달마다 흔들림이 커서 직전 12개월 평균으로 그립니다. 주황 원은 20% 이상 drawdown이 시작되기 직전 달입니다.</p><div id="quad"></div></div>
-    <div class="card"><h2>분면별 과거 결과 (1960–2026)</h2>
-      <table><tr><th>Quadrant</th><th>Months</th><th>24m 내 −20%</th><th>12m excess return</th><th>Next-month vol (median)</th></tr>${qrows}</table>
-      <p class="note">같은 분면에 있던 과거 달의 평균입니다. 분면과 구성 지표를 이 기간 결과를 보고 골랐기 때문에 표본 내 수치이며, 독립 검증은 2027년 이후 자료로 합니다.</p></div>
+      <div class="seg">${[['24','24m'],['60','5y'],['120','10y'],['all','All']].map(([k,l])=>`<button class="btn ${mapSpan===k?'on':''}" onclick="mapSpan='${k}';render()">${l}</button>`).join('')}
+        <label class="note" style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" ${showPeaks?'checked':''} onchange="showPeaks=this.checked;render()"> 과거 하락 직전</label></div>
+      <div id="quad" class="chart"></div>
+      <p class="note">선은 고른 기간의 월별 궤적이고 최근일수록 진합니다. All은 직전 12개월 평균입니다. 주황 원은 20% 이상 drawdown 직전 달입니다.</p></div>
+    <div class="card"><h2>분면별 24개월 내 −20% 비율</h2><p class="sub">1960년 이후. 검은 세로선은 전체 평균 ${fmt(base*100,0)}%</p>
+      ${QS.map(k=>`<div class="qb ${k===cq?'cur':''}"><div class="lab">${k}${k===cq?' ◀':''}<small>${q[k].months}개월</small></div>
+        <div class="barw"><i style="width:${(q[k].DD24||0)/maxDD*100}%;background:${k===cq?'var(--series-1)':'var(--low)'}"></i><span class="base" style="left:${base/maxDD*100}%"></span></div><div class="v">${q[k].DD24==null?'–':fmt(q[k].DD24*100,0)+'%'}</div></div>`).join('')}
+      <div class="tw" style="margin-top:10px"><table><tr><th>Quadrant</th><th class="n">12m excess</th><th class="n">Next-month vol</th></tr>
+        ${[...QS,'전체'].map(k=>`<tr><td>${k}</td><td class="n">${q[k].R12==null?'–':fmt(q[k].R12*100,1)+'%'}</td><td class="n">${q[k].vol==null?'–':fmt(q[k].vol*100,1)+'%'}</td></tr>`).join('')}</table></div>
+      <div class="seg" style="margin-top:12px"><span class="note">Cutoff</span><input type="range" min="50" max="95" step="5" value="${cut}" oninput="this.nextElementSibling.textContent=this.value" onchange="setCut(this.value)" style="flex:1;min-width:120px"><b>${cut}</b><button class="btn" onclick="setCut(70)">70</button></div>
+      <p class="note warn">기본값 70은 Phase 4 설계값입니다. 다른 값의 통계는 같은 기간을 다시 나눈 표본 내 결과이며, 분면과 구성 지표도 이 기간 결과를 보고 골랐습니다.</p></div>
   </div>
-  <div class="card"><h2>Heat · Stress history <span class="note">· 회색 띠는 20% 이상 drawdown의 peak→trough</span></h2>
-    <div class="filters">${[['0000','전체 ('+D.composite[0][0].slice(0,4)+'–)'],['1960','1960–'],['2000','2000–'],['2016','최근 10년']].map(([k,l])=>`<button class="btn" style="${histFrom===k?'font-weight:700':''}" onclick="histFrom='${k}';overview()">${l}</button>`).join('')}</div>
-    <div class="legend"><span><i style="background:var(--series-1)"></i>Heat</span><span><i style="background:var(--series-2)"></i>Stress</span></div>
-    <div id="hist"></div></div>`;
+
+  <div class="card"><h2>Heat · Stress history</h2><p class="sub">회색 띠는 20% 이상 drawdown의 peak→trough. Stress는 달마다 흔들림이 커서 6개월 평균선을 함께 그립니다.</p>
+    <div class="seg">${[['1937','All'],['1960','1960–'],['2006','20y'],['2016','10y']].map(([k,l])=>`<button class="btn ${histFrom===k?'on':''}" onclick="histFrom='${k}';render()">${l}</button>`).join('')}</div>
+    <div class="legend"><span><i style="background:var(--series-1)"></i>Heat</span><span><i style="background:var(--series-2)"></i>Stress 6m avg</span><span><i style="background:var(--series-2);opacity:.35"></i>Stress monthly</span></div>
+    <div id="hist" class="chart"></div></div>`;
   quadMap($('#quad'));
-  lineChart($('#hist'), D.composite.filter(r=>r[0]>=histFrom), [{i:1,name:'Heat',c:'--series-1'},{i:2,name:'Stress',c:'--series-2'}], {min:0,max:100,events:D.events,hlines:[{v:cut,label:'cutoff '+cut}],label:'Heat and Stress percentile history'});
+  const rows = D.composite.map((r,i,a)=>{ const w=a.slice(Math.max(0,i-5),i+1).map(x=>x[2]).filter(x=>x!=null); return [...r.slice(0,7), w.length?w.reduce((x,y)=>x+y,0)/w.length:null] }).filter(r=>r[0]>=histFrom);
+  lineChart($('#hist'), rows, [{i:2,name:'Stress',c:'--series-2',w:1,o:.35},{i:7,name:'Stress 6m',c:'--series-2'},{i:1,name:'Heat',c:'--series-1',w:2.2}], {min:0,max:100,events:D.events,hlines:[{v:cut,label:'cutoff '+cut}],label:'Heat and Stress history'});
 }
 
-let sortKey='axis', sortDir=1, fAxis='', fRole='', fFresh='';
+function spark(vals, lo, hi, w=56, h=20){
+  const v = vals.filter(x=>x!=null); if(v.length<2) return ''; lo = lo??Math.min(...v); hi = hi??Math.max(...v);
+  let d='', pen=false; vals.forEach((x,i)=>{ if(x==null){pen=false;return} d+=(pen?'L':'M')+(i*w/(vals.length-1)).toFixed(1)+' '+(h-2-(x-lo)/(hi-lo||1)*(h-4)).toFixed(1); pen=true });
+  return `<svg class="spk" width="${w}" height="${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--text-secondary)" stroke-width="1.2"/></svg>` }
+
+function irow(d){
+  const hot = d.risk && level(d.pct)[1];
+  return `<div class="irow" onclick="openInd('${d.key}')"><div class="nm">${d.name}<small>${d.id} · ${d.axis} · ${d.role}</small></div>
+    <div class="pv" style="color:${hot ? lvColor(d.pct) : 'var(--text-primary)'}">${fmt(d.pct,0)}</div>
+    <div>${pbar(d.pct, d.risk)}</div>
+    <div class="st">${spark(d.series.slice(-120).map(r=>r[2]), 0, 100)}<span class="sd" title="Data: ${d.fresh}" style="background:var(--${STATUS[d.fresh]})"></span><span class="sd" title="Validation: ${d.validation}" style="background:var(--${STATUS[d.validation]});border-radius:2px"></span><span class="note" style="font-size:11px">${d.fresh} · ${d.validation}</span></div></div>` }
+
+/* Indicators */
 function indicators(){
   const order = {Heat:0,Stress:1,Background:2}, ro = {Core:0,Support:1,Display:2};
-  let L = D.indicators.filter(d=>(!fAxis||d.axis===fAxis)&&(!fRole||d.role===fRole)&&(!fFresh||d.fresh===fFresh));
-  L.sort((a,b)=>{ let x=a[sortKey], y=b[sortKey]; if(sortKey==='axis'){x=order[a.axis]*10+ro[a.role];y=order[b.axis]*10+ro[b.role]} if(x==null)return 1; if(y==null)return -1; return (x>y?1:x<y?-1:0)*sortDir });
-  const opt=(v,cur,l)=>`<option value="${v}" ${v===cur?'selected':''}>${l}</option>`;
-  const counts = s=>D.indicators.filter(d=>d.fresh===s).length;
-  $('#main').innerHTML = `<div class="card"><h2>Indicator status · ${D.indicators.length}개</h2>
-    <p class="note">모든 지표를 하나씩 점검할 수 있게 data freshness, 검증 결과, 현재 percentile을 같이 보여 줍니다. 행을 누르면 상세 차트가 열립니다. Fresh ${counts('Fresh')} · Lagged ${counts('Lagged')} · Stale ${counts('Stale')}</p>
-    <div class="filters">
-      <select onchange="fAxis=this.value;indicators()">${opt('',fAxis,'All axes')}${['Heat','Stress','Background'].map(a=>opt(a,fAxis,a)).join('')}</select>
-      <select onchange="fRole=this.value;indicators()">${opt('',fRole,'All roles')}${['Core','Support','Display'].map(a=>opt(a,fRole,a)).join('')}</select>
-      <select onchange="fFresh=this.value;indicators()">${opt('',fFresh,'All freshness')}${['Fresh','Lagged','Stale'].map(a=>opt(a,fFresh,a)).join('')}</select>
-    </div>
-    <table><tr>${[['name','Indicator'],['axis','Axis · Role'],['pct','Percentile'],['value','Value'],['last','Last obs'],['fresh','Data'],['validation','Validation'],['grade','Grade']].map(([k,l])=>`<th onclick="sortBy('${k}')">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr>
-    ${L.map(d=>{ let [lv,k]=level(d.pct); if(!d.risk) k=null; return `<tr class="row" onclick="openInd('${d.key}')"><td><b>${d.name}</b><br><span class="note">${d.id}</span></td><td>${d.axis}<br><span class="note">${d.role}</span></td>
-      <td class="n">${fmt(d.pct,0)}<br>${k?chip(lv,k):`<span class="note">${lv}</span>`}</td><td class="n">${fmt(d.value,3)}</td><td>${d.last||'–'}</td><td>${chip(d.fresh)}</td><td>${chip(d.validation)}</td><td>${d.grade||'–'}</td></tr>` }).join('')}</table></div>
-  ${detail?'<div id="detail"></div>':''}`;
-  if(detail) showDetail(detail);
-}
-function sortBy(k){ sortDir = sortKey===k ? -sortDir : (k==='pct'?-1:1); sortKey=k; indicators() }
-function openInd(k){ detail=k; indicators(); document.getElementById('detail').scrollIntoView({behavior:'smooth'}) }
-function showDetail(k){
-  const d = D.indicators.find(x=>x.key===k), el = document.getElementById('detail');
-  const oos = d.oos.length ? `<table><tr><th>Target</th><th>OOS R²</th><th>OOS R² since 1990</th><th>Clark–West t</th><th>Confirmed</th></tr>${d.oos.map(o=>`<tr><td>${o.target}</td><td class="n">${fmt(o.r2*100,1)}%</td><td class="n">${o.r2_1990==null?'–':fmt(o.r2_1990*100,1)+'%'}</td><td class="n">${fmt(o.cw_t,2)}</td><td>${o.confirmed?'✓':'–'}</td></tr>`).join('')}</table>` : '';
-  const auc = d.auc.length ? `<p class="note">24개월 안 −20% drawdown AUC ${fmt(d.auc[0].auc,3)} (95% ${fmt(d.auc[0].lo,3)}–${fmt(d.auc[0].hi,3)})</p>` : '';
-  el.innerHTML = `<div class="card"><h2>${d.name} <span class="note">· ${d.id} · ${d.axis} · ${d.role}</span> <button class="btn" onclick="detail=null;indicators()">닫기</button></h2>
-    <p>${d.note}</p>${d.risk?'':'<p class="note">이 지표는 값이 높을수록 이후 기대수익이 높다는 뜻이라 percentile 색 경고를 붙이지 않습니다.</p>'}<p class="note">값이 높을수록: ${d.hi_means}${d.inverted?' (percentile은 부호를 바꿔 계산)':''} · horizon ${d.horizon||'–'} · 예상 공개 지연 ${d.lag}개월 · refs: ${d.refs||'–'}</p>
-    <div class="legend"><span><i style="background:var(--series-1)"></i>Raw value</span></div><div id="dv"></div>
-    <div class="legend"><span><i style="background:var(--series-3)"></i>Expanding-window percentile</span></div><div id="dp"></div>
-    <h2 style="margin-top:12px">Phase 3 validation</h2>${oos}${auc}
-    <details><summary class="note">Table view (최근 36개월)</summary><table><tr><th>Month</th><th>Value</th><th>Percentile</th></tr>${d.series.slice(-36).reverse().map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1],4)}</td><td class="n">${fmt(r[2],1)}</td></tr>`).join('')}</table></details></div>`;
-  lineChart(document.getElementById('dv'), d.series, [{i:1,name:'Value',c:'--series-1',d:3}], {h:200,events:D.events,label:d.name+' value'});
-  lineChart(document.getElementById('dp'), d.series, [{i:2,name:'Percentile',c:'--series-3'}], {h:160,min:0,max:100,events:D.events,label:d.name+' percentile'});
+  let L = D.indicators.filter(d=>(!fAxis||d.axis===fAxis)&&(!fRole||d.role===fRole));
+  if(sortKey==='pct') L.sort((a,b)=>(b.pct??-1)-(a.pct??-1)); else L.sort((a,b)=>order[a.axis]*10+ro[a.role]-(order[b.axis]*10+ro[b.role]));
+  const cnt = k => D.indicators.filter(d=>d.fresh===k).length, vc = k => D.indicators.filter(d=>d.validation===k).length;
+  const groups = sortKey==='pct' ? [['',L]] : ['Heat','Stress','Background'].map(a=>[a, L.filter(d=>d.axis===a)]).filter(g=>g[1].length);
+  $('#main').innerHTML = `<div class="card"><h2>Indicator status</h2>
+    <p class="sub">${D.indicators.length}개 지표의 현재 historical percentile과 상태입니다. 행을 누르면 상세 차트가 열립니다.</p>
+    <div class="seg">${chip('Fresh '+cnt('Fresh'),'good')}${chip('Lagged '+cnt('Lagged'),'warning')}${chip('Stale '+cnt('Stale'),'critical')}
+      ${chip('OOS confirmed '+vc('OOS confirmed'),'good')}${chip('Mixed '+vc('Mixed'),'warning')}${chip('Not confirmed '+vc('Not confirmed'),'serious')}</div>
+    <div class="seg"><select onchange="fAxis=this.value;indicators()"><option value="">All axes</option>${['Heat','Stress','Background'].map(a=>`<option ${a===fAxis?'selected':''}>${a}</option>`).join('')}</select>
+      <select onchange="fRole=this.value;indicators()"><option value="">All roles</option>${['Core','Support','Display'].map(a=>`<option ${a===fRole?'selected':''}>${a}</option>`).join('')}</select>
+      <select onchange="sortKey=this.value;indicators()"><option value="axis" ${sortKey==='axis'?'selected':''}>Sort: axis · role</option><option value="pct" ${sortKey==='pct'?'selected':''}>Sort: percentile</option></select></div>
+    <div class="legend"><span><span class="sd" style="background:var(--good)"></span>원 = data freshness</span><span><span class="sd" style="background:var(--good);border-radius:2px"></span>네모 = validation</span><span>숫자색: Elevated 70+, Extreme 90+ (기대수익 지표는 색 없음)</span></div>
+    ${groups.map(([a,rows])=>`${a?`<div class="axis-h">${a}</div>`:''}${rows.map(irow).join('')}`).join('')}</div>`;
 }
 
+function openInd(k){
+  const d = D.indicators.find(x=>x.key===k), [lv,kk] = level(d.pct), hot = d.risk && kk;
+  const oos = d.oos.length ? `<div class="tw"><table><tr><th>Target</th><th class="n">OOS R²</th><th class="n">since 1990</th><th class="n">CW t</th><th>✓</th></tr>${d.oos.map(o=>`<tr><td>${o.target}</td><td class="n">${fmt(o.r2*100,1)}%</td><td class="n">${o.r2_1990==null?'–':fmt(o.r2_1990*100,1)+'%'}</td><td class="n">${fmt(o.cw_t,2)}</td><td>${o.confirmed?'✓':''}</td></tr>`).join('')}</table></div>` : '';
+  const auc = d.auc.length ? `<p class="note">24개월 안 −20% drawdown AUC ${fmt(d.auc[0].auc,3)} (95% ${fmt(d.auc[0].lo,3)}–${fmt(d.auc[0].hi,3)})</p>` : '';
+  $('#sheet').innerHTML = `<div class="grab"></div><button class="btn close" onclick="closeSheet()">닫기</button>
+    <h2 style="margin:2px 0 2px;font-size:17px">${d.name}</h2><div class="note">${d.id} · ${d.axis} · ${d.role} · grade ${d.grade||'–'}</div>
+    <div class="kv"><div><span>Percentile</span><b style="color:${hot?lvColor(d.pct):'inherit'}">${fmt(d.pct,0)}</b>${hot?chip(lv,kk):''}</div><div><span>Value</span><b>${fmt(d.value,3)}</b></div>
+      <div><span>Last obs</span><b style="font-size:14px">${d.last||'–'}</b>${chip(d.fresh)}</div><div><span>Validation</span>${chip(d.validation)}</div></div>
+    <p>${d.note}</p>${d.risk?'':'<p class="note">값이 높을수록 이후 기대수익이 높다는 뜻이라 percentile 색 경고를 붙이지 않습니다.</p>'}
+    <p class="note">값이 높을수록: ${d.hi_means}${d.inverted?' (percentile은 부호를 바꿔 계산)':''} · horizon ${d.horizon||'–'} · 예상 공개 지연 ${d.lag}개월</p>
+    <div class="seg" id="dspan">${[['all','All'],['20','20y'],['10','10y']].map(([k,l],i)=>`<button class="btn ${i===0?'on':''}" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="legend"><span><i style="background:var(--series-3)"></i>Historical percentile</span><span>음영 70–100</span></div><div id="dp" class="chart"></div>
+    <div class="legend" style="margin-top:8px"><span><i style="background:var(--series-1)"></i>Raw value</span></div><div id="dv" class="chart"></div>
+    <h2 style="margin-top:14px;font-size:15px">Phase 3 validation</h2>${oos}${auc}
+    <details><summary class="note">Table view (최근 36개월)</summary><div class="tw"><table><tr><th>Month</th><th class="n">Value</th><th class="n">Percentile</th></tr>${d.series.slice(-36).reverse().map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1],4)}</td><td class="n">${fmt(r[2],1)}</td></tr>`).join('')}</table></div></details>
+    <p class="note" style="margin-top:10px">refs: ${d.refs||'–'}</p>`;
+  $('#sheet').style.display='block'; $('#sheetbg').style.display='block'; document.body.style.overflow='hidden'; $('#sheet').scrollTop=0;
+  const draw = k => { const s = k==='all' ? d.series : d.series.filter(r=>r[0] >= String(new Date().getFullYear()-(+k)));
+    lineChart($('#dp'), s, [{i:2,name:'Percentile',c:'--series-3'}], {h:mobile()?170:200,min:0,max:100,events:D.events,bands:[{from:70,to:100,c:'var(--serious)',o:.1}],label:d.name+' percentile'});
+    lineChart($('#dv'), s, [{i:1,name:'Value',c:'--series-1',d:3}], {h:mobile()?150:180,events:D.events,label:d.name+' value'}) };
+  draw('all');
+  $('#dspan').querySelectorAll('button').forEach(b=>b.onclick=()=>{ $('#dspan').querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); draw(b.dataset.k) });
+}
+function closeSheet(){ $('#sheet').style.display='none'; $('#sheetbg').style.display='none'; document.body.style.overflow=''; hideTip() }
+addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet() });
+
+/* Daily */
 function daily(){
-  $('#main').innerHTML = `<div class="card"><h2>Daily readings</h2><p class="note">종합 점수는 월 자료로 계산합니다. 아래는 매일 갱신되는 원자료의 최신 값과, 각 지표의 일별 전체 이력에서의 percentile입니다. Sparkline은 최근 약 1년입니다.</p>
-  <table><tr><th>Series</th><th>Date</th><th>Value</th><th>Percentile</th><th>Since</th><th>Last ~1y</th><th>Note</th></tr>
-  ${D.daily.map(x=>{ const [lv,k]=level(x.pct); return `<tr><td><b>${x.label}</b></td><td>${x.date}</td><td class="n">${x.value}</td><td class="n">${fmt(x.pct,0)} ${k?chip(lv,k):''}</td><td>${x.since}</td><td>${spark(x.spark)}</td><td class="note">${x.note}</td></tr>` }).join('')}</table></div>
-  <div class="card"><h2>Source fetch status</h2><table><tr><th>File</th><th>Status</th><th>Fetched</th><th>Last-Modified</th><th>Size</th></tr>
-  ${D.sources.map(s=>`<tr><td>${s.file}</td><td>${s.ok?chip('OK','good'):chip('Failed','critical')}</td><td>${s.fetched}</td><td class="note">${s.last_modified||'–'}</td><td class="n">${s.bytes?Math.round(s.bytes/1024)+' KB':'–'}</td></tr>`).join('')}</table></div>`;
+  $('#main').innerHTML = `<div class="card"><h2>Daily readings</h2><p class="sub">종합 점수는 월 자료로 계산합니다. 아래는 매일 갱신되는 원자료의 최신 값과, 각 지표의 일별 전체 이력에서의 percentile입니다. 선은 최근 약 1년입니다.</p>
+  <div class="dgrid">${D.daily.map(x=>{ const [lv,k]=level(x.pct); const sp = spark(x.spark,null,null,200,36).replace('class="spk" width="200" height="36"','viewBox="0 0 200 36" preserveAspectRatio="none" style="width:100%;height:36px;display:block;margin:6px 0"').replace('var(--text-secondary)','var(--series-1)');
+    return `<div class="dcard"><div class="note">${x.label} · ${x.date}</div>
+    <div style="display:flex;align-items:baseline;gap:8px"><span class="big">${x.value}</span>${k?chip(lv,k):`<span class="note">${lv}</span>`}</div>
+    ${pbar(x.pct)}<div class="note">percentile ${fmt(x.pct,0)} · since ${x.since}</div>${sp}<div class="note">${x.note}</div></div>` }).join('')}</div></div>
+  <div class="card"><h2>Source fetch status</h2><div class="tw"><table><tr><th>File</th><th>Status</th><th>Fetched</th><th>Last-Modified</th></tr>
+  ${D.sources.map(s=>`<tr><td>${s.file}</td><td>${s.ok?chip('OK','good'):chip('Failed','critical')}</td><td class="note">${s.fetched.replace('T',' ')}</td><td class="note">${s.last_modified||'–'}</td></tr>`).join('')}</table></div></div>`;
 }
 
 function method(){
@@ -232,17 +331,17 @@ function method(){
   <p><b>Stress.</b> Core: trend break, average industry correlation, OFR FSI. Support: NFCI, EBP, realized volatility. 구성 지표 각각은 HAR 대비 변동성 예측력이 있었지만 합성 점수는 1960년 이후 표본 외에서 HAR을 넘지 못했습니다. 그래서 상태 표시용입니다.</p>
   <p><b>Background.</b> bear regime probability와 near-term forward spread(부호 반전)의 평균 percentile.</p>
   <p><b>합성 방법.</b> Equal-weight, PCA, PLS를 비교해 사전 규칙에 따라 equal-weight를 골랐습니다. PCA와 PLS가 bootstrap 구간에서 유의하게 낫지 않았습니다.</p>
-  <p><b>검증.</b> 목표와 평가 방법을 결과 전에 고정했습니다(validation/preregistration.md, phase4_design.md). 70개 indicator–target 조합 가운데 Holm 보정 Clark–West 기준을 넘은 것은 7개입니다. 자세한 결과는 validation/report_phase3.md와 report_phase4.md에 있습니다.</p>
-  <p><b>Validation chip.</b> OOS confirmed는 OOS R²>0이고 Holm 보정 p<0.05인 목표가 하나 이상 있는 경우, Mixed는 양의 OOS R²나 0.5를 넘는 AUC 구간이 있는 경우입니다.</p>
-  <p><b>Data chip.</b> Fresh는 마지막 관측이 예상 공개 지연 이내, Lagged는 그보다 4개월 이내 늦음, Stale은 그 이상입니다.</p>
-  <h2>Drawdown events used for shading</h2><table><tr><th>Peak</th><th>Trough</th><th>Depth</th></tr>${D.events.map(e=>`<tr><td>${e.peak}</td><td>${e.trough}</td><td class="n">${fmt(e.depth*100,1)}%</td></tr>`).join('')}</table>
+  <p><b>검증.</b> 목표와 평가 방법을 결과 전에 고정했습니다. 70개 indicator–target 조합 가운데 Holm 보정 Clark–West 기준을 넘은 것은 7개입니다.</p>
+  <p><b>Validation.</b> OOS confirmed는 OOS R²>0이고 Holm 보정 p<0.05인 목표가 하나 이상, Mixed는 양의 OOS R²나 0.5를 넘는 AUC 구간이 있는 경우입니다.</p>
+  <p><b>Data.</b> Fresh는 마지막 관측이 예상 공개 지연 이내, Lagged는 그보다 4개월 이내 늦음, Stale은 그 이상입니다.</p>
+  <h2 style="margin-top:14px">Drawdown events</h2><div class="tw"><table><tr><th>Peak</th><th>Trough</th><th class="n">Depth</th></tr>${D.events.map(e=>`<tr><td>${e.peak}</td><td>${e.trough}</td><td class="n">${fmt(e.depth*100,1)}%</td></tr>`).join('')}</table></div>
   <p class="note">이 화면은 연구용 prototype이며 투자 권유가 아닙니다. 과거 분포에 기반한 확률 서술이고 미래 결과를 보장하지 않습니다.</p></div>`;
 }
 
-function render(){ nav(); ({overview, indicators, daily, method})[page]() }
+function render(){ nav(); ({overview, indicators, daily, method})[page](); }
 $('#theme').onclick = ()=>{ const r=document.documentElement; const cur=r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); r.dataset.theme = cur==='dark'?'light':'dark'; render() };
-addEventListener('resize', ()=>{ clearTimeout(window._rt); window._rt=setTimeout(render,150) });
-addEventListener('hashchange', ()=>{ const p=location.hash.slice(1)||'overview'; if(p!==page){ page=p; detail=null; render() } });
+let lastW = innerWidth; addEventListener('resize', ()=>{ if(Math.abs(innerWidth-lastW)<40) return; lastW=innerWidth; clearTimeout(window._rt); window._rt=setTimeout(render,150) });
+addEventListener('hashchange', ()=>{ const p=location.hash.slice(1)||'overview'; if(p!==page){ page=p; render() } });
 render();
 </script>
 </body>
