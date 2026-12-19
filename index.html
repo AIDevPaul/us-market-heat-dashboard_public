@@ -224,13 +224,13 @@ function overview(){
     <div class="hero">${gauge('Heat', c.heat, '과열 · valuation, run-up, credit')}${gauge('Stress', c.stress, '패닉 · trend, correlation, FSI')}</div>
     <div class="quad-badge"><span class="note">Quadrant</span><b>${cq}</b>${chip(QDESC[cq])}</div>
     <div class="headline">1960년 이후 이 분면에 있던 <b>${q[cq].months}개월</b> 가운데 24개월 안에 20% 이상 하락이 온 비율은 <b>${fmt(q[cq].DD24*100,0)}%</b>로, 전체 평균 ${fmt(base*100,0)}%의 <b>${fmt(ratio,1)}배</b>입니다.</div>
-    ${D.notes.map(n=>`<div class="note" style="margin-top:6px">· ${n}</div>`).join('')}
+    ${D.notes.map(n=>`<div class="note" style="margin-top:6px">· ${D.as_of.slice(0,7)} 기준: ${n}</div>`).join('')}
     <div class="bgline"><span>Background</span><div class="bar"><span class="fill" style="width:${c.background}%;background:${lvColor(c.background)}"></span></div><b>${fmt(c.background,0)}</b></div>
     <div class="note" style="margin-top:2px">bear regime probability, near-term forward spread · 게이지 눈금선은 cutoff ${cut}</div>
   </div>
 
-  <div class="card"><h2>Core indicators</h2><p class="sub">점은 각 지표의 historical percentile이고 세로 눈금은 cutoff ${cut}입니다. 누르면 상세가 열립니다.</p>
-    ${core.map(irow).join('')}
+  <div class="card"><h2>Core indicators</h2><p class="sub">게이지와 같은 ${D.as_of.slice(0,7)} 기준 historical percentile입니다. 그 뒤 관측이 있으면 최신 값을 함께 적었습니다. 세로 눈금은 cutoff ${cut}, 누르면 상세가 열립니다.</p>
+    ${core.map(d=>irow(d,true)).join('')}
     <div style="margin-top:10px"><button class="btn" onclick="go('indicators')">23개 지표 모두 보기 →</button></div></div>
 
   <div class="grid g2">
@@ -262,11 +262,15 @@ function spark(vals, lo, hi, w=56, h=20){
   let d='', pen=false; vals.forEach((x,i)=>{ if(x==null){pen=false;return} d+=(pen?'L':'M')+(i*w/(vals.length-1)).toFixed(1)+' '+(h-2-(x-lo)/(hi-lo||1)*(h-4)).toFixed(1); pen=true });
   return `<svg class="spk" width="${w}" height="${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--text-secondary)" stroke-width="1.2"/></svg>` }
 
-function irow(d){
-  const hot = d.risk && level(d.pct)[1];
-  return `<div class="irow" onclick="openInd('${d.key}')"><div class="nm">${d.name}<small>${d.id} · ${d.axis} · ${d.role}</small></div>
-    <div class="pv" style="color:${hot ? lvColor(d.pct) : 'var(--text-primary)'}">${fmt(d.pct,0)}</div>
-    <div>${pbar(d.pct, d.risk)}</div>
+function irow(d, atAsof){
+  // atAsof: show the value of the composite reference month (same month as gauges and notes); otherwise the latest observation
+  const am = D.as_of.slice(0,7), ar = atAsof ? d.series.find(r=>r[0]===am) : null;
+  const p = ar ? ar[2] : d.pct, mo = ar ? am : (d.last||'').slice(0,7);
+  const later = atAsof && d.last && d.last.slice(0,7) > am ? ` · 최신 ${d.last.slice(0,7)}: ${fmt(d.pct,0)}` : '';
+  const hot = d.risk && level(p)[1];
+  return `<div class="irow" onclick="openInd('${d.key}')"><div class="nm">${d.name}<small>${d.id} · ${d.role} · ${mo}${later}</small></div>
+    <div class="pv" style="color:${hot ? lvColor(p) : 'var(--text-primary)'}">${fmt(p,0)}</div>
+    <div>${pbar(p, d.risk)}</div>
     <div class="st">${spark(d.series.slice(-120).map(r=>r[2]), 0, 100)}<span class="sd" title="Data: ${d.fresh}" style="background:var(--${STATUS[d.fresh]})"></span><span class="sd" title="Validation: ${d.validation}" style="background:var(--${STATUS[d.validation]});border-radius:2px"></span><span class="note" style="font-size:11px">${d.fresh} · ${d.validation}</span></div></div>` }
 
 /* Indicators */
@@ -277,7 +281,7 @@ function indicators(){
   const cnt = k => D.indicators.filter(d=>d.fresh===k).length, vc = k => D.indicators.filter(d=>d.validation===k).length;
   const groups = sortKey==='pct' ? [['',L]] : ['Heat','Stress','Background'].map(a=>[a, L.filter(d=>d.axis===a)]).filter(g=>g[1].length);
   $('#main').innerHTML = `<div class="card"><h2>Indicator status</h2>
-    <p class="sub">${D.indicators.length}개 지표의 현재 historical percentile과 상태입니다. 행을 누르면 상세 차트가 열립니다.</p>
+    <p class="sub">${D.indicators.length}개 지표의 최신 관측 달 historical percentile과 상태입니다. 각 행의 날짜가 그 달이며, 첫 화면 종합 점수는 ${D.as_of.slice(0,7)} 기준입니다. 행을 누르면 상세 차트가 열립니다.</p>
     <div class="seg">${chip('Fresh '+cnt('Fresh'),'good')}${chip('Lagged '+cnt('Lagged'),'warning')}${chip('Stale '+cnt('Stale'),'critical')}
       ${chip('OOS confirmed '+vc('OOS confirmed'),'good')}${chip('Mixed '+vc('Mixed'),'warning')}${chip('Not confirmed '+vc('Not confirmed'),'serious')}</div>
     <div class="seg"><select onchange="fAxis=this.value;indicators()"><option value="">All axes</option>${['Heat','Stress','Background'].map(a=>`<option ${a===fAxis?'selected':''}>${a}</option>`).join('')}</select>
