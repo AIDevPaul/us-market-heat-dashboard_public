@@ -41,7 +41,7 @@ svg{display:block}
 /* B rings */
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 @media (max-width:560px){.rgrid{grid-template-columns:1fr 1fr;gap:8px}}
-.rc{background:var(--surface-2);border:1px solid var(--grid);border-radius:12px;padding:10px}
+.rc{background:var(--surface-2);border:1px solid var(--grid);border-radius:12px;padding:10px;min-width:0;overflow:hidden}
 .rc .t{font-size:12px;font-weight:600;line-height:1.25;height:30px;overflow:hidden}
 .rc .s{font-size:10.5px;color:var(--text-secondary)}
 /* C/D rows */
@@ -67,7 +67,12 @@ svg{display:block}
 const D = window.DATA, $ = s=>document.querySelector(s), tip=$('#tip');
 const mobile = ()=>innerWidth<600;
 const fmt=(x,d=0)=>x==null||isNaN(x)?'–':Number(x).toFixed(d);
-const CORE = D.indicators.filter(d=>d.role==='Core');
+const gradeOf = d => (d.grade||'').trim().charAt(0).toUpperCase() || '–';
+let vSel = 'all';
+const SELS = [['all','All',()=>true],['core','Core',d=>d.role==='Core'],...['A','B','C'].map(g=>[g,'Grade '+g,d=>gradeOf(d)===g])].filter(([,,f])=>D.indicators.some(f));
+const RO = {Core:0,Support:1,Display:2}, AXO = {Heat:0,Stress:1,Background:2};
+const SEL = () => D.indicators.filter(SELS.find(s=>s[0]===vSel)[2]).sort((a,b)=>AXO[a.axis]-AXO[b.axis] || RO[a.role]-RO[b.role]);
+const tagOf = d => `${d.id} · ${d.role} · ${d.grade||'–'}${d.addon?' · add-on':''}`;
 const AM = D.as_of.slice(0,7);
 const asof = d => { const r=d.series.find(r=>r[0]===AM); return r ? r[2] : d.pct };
 function showTip(e,h){ tip.innerHTML=h; tip.style.display='block'; const x=Math.max(6,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-6)); let y=e.clientY+14; if(y+tip.offsetHeight>innerHeight-6) y=e.clientY-tip.offsetHeight-10; tip.style.left=x+'px'; tip.style.top=y+'px' }
@@ -89,11 +94,11 @@ let aSpan = null;
 function secA(){
   if(aSpan==null) aSpan = mobile()?15:30;
   const months = []; { const [y,m]=AM.split('-').map(Number); for(let i=aSpan*12-1;i>=0;i--){ const t=y*12+(m-1)-i; months.push(`${Math.floor(t/12)}-${String(t%12+1).padStart(2,'0')}`) } }
-  const rows = D.indicators.filter(d=>d.role!=='Display' || true).sort((a,b)=>({Heat:0,Stress:1,Background:2}[a.axis]-{Heat:0,Stress:1,Background:2}[b.axis]) || ({Core:0,Support:1,Display:2}[a.role]-{Core:0,Support:1,Display:2}[b.role]));
+  const rows = SEL();
   let lastAxis='';
   const html = rows.map((d,ri)=>{ const map={}; d.series.forEach(r=>map[r[0]]=r[2]); const p=asof(d);
     const head = d.axis!==lastAxis ? `<div class="note" style="margin:10px 0 2px;font-weight:650;text-transform:uppercase;letter-spacing:.04em">${lastAxis=d.axis}</div>` : '';
-    return head+`<div class="srow"><div class="nm" title="${d.name}">${d.name}<small>${d.id} · ${d.role}</small></div><div class="strip" data-k="${d.key}" style="height:${d.role==='Core'?18:12}px"></div><div class="v">${fmt(p)}</div></div>` }).join('');
+    return head+`<div class="srow"><div class="nm" title="${d.name}">${d.name}<small>${tagOf(d)}</small></div><div class="strip" data-k="${d.key}" style="height:${d.role==='Core'?18:12}px"></div><div class="v">${fmt(p)}</div></div>` }).join('');
   const ev = CRISES.filter(c=>c.m>=months[0]);
   $('#A').innerHTML = `<h2>A · Percentile stripes<span class="tag">heatmap timeline</span></h2>
     <p class="sub">한 줄이 한 지표, 한 칸이 한 달입니다. 색은 그 달의 historical percentile로, 파랑은 낮음, 회색은 중간, 주황·빨강은 높음입니다. 위쪽 ▼는 20% 이상 하락이 시작되기 직전 달입니다. 칸을 누르면 값이 나옵니다.</p>
@@ -101,7 +106,7 @@ function secA(){
       <div style="flex:1;min-width:140px;max-width:240px;margin-left:8px"><div class="scale"></div><div class="note" style="display:flex;justify-content:space-between"><span>0</span><span>50</span><span>100</span></div></div></div>
     <div class="srow" style="margin-bottom:0"><div></div><div id="aTop" style="height:16px"></div><div></div></div>${html}
     <div class="srow"><div></div><div id="aAxis" style="height:14px"></div><div></div></div>
-    ${pc('23개 지표의 수십 년 흐름을 한 화면에 담습니다. 여러 지표가 동시에 달아오른 시기(2000년, 2021년 등)가 색 덩어리로 바로 보입니다. 휴대폰 세로 화면에서도 줄 수만 늘어날 뿐 잘 읽힙니다.','정확한 값은 눌러야 보입니다. 색 단계 차이를 숫자로 읽기는 어렵고, 기대수익 지표(높을수록 좋은 것)도 같은 색을 써서 의미를 구분해야 합니다.')}`;
+    ${pc('모든 지표의 수십 년 흐름을 한 화면에 담습니다. 여러 지표가 동시에 달아오른 시기(2000년, 2021년 등)가 색 덩어리로 바로 보입니다. 휴대폰 세로 화면에서도 줄 수만 늘어날 뿐 잘 읽힙니다.','정확한 값은 눌러야 보입니다. 색 단계 차이를 숫자로 읽기는 어렵고, 기대수익 지표(높을수록 좋은 것)도 같은 색을 써서 의미를 구분해야 합니다.')}`;
   const W = $('#A .strip').clientWidth, cw = W/months.length;
   $('#A').querySelectorAll('.strip').forEach(el=>{ const d=D.indicators.find(x=>x.key===el.dataset.k), map={}; d.series.forEach(r=>map[r[0]]=r); const h=el.clientHeight;
     let g=''; months.forEach((m,i)=>{ const r=map[m]; if(r) g+=`<rect x="${(i*cw).toFixed(2)}" y="0" width="${(cw+.4).toFixed(2)}" height="${h}" fill="${divColor(r[2])}"/>` });
@@ -129,7 +134,7 @@ function bandSpark(d, w, h){ const s=d.series.slice(-120); if(s.length<2) return
 function secB(){
   $('#B').innerHTML = `<h2>B · Ring cards<span class="tag">radial gauge + 10y band sparkline</span></h2>
     <p class="sub">지표마다 카드 하나. 링은 ${AM} 기준 percentile, 바깥 빨간 호는 70–100 구간입니다. 아래 작은 차트는 최근 10년 percentile이고 옅은 주황 띠가 70 이상 구간입니다.</p>
-    <div class="rgrid">${CORE.map(d=>{ const p=asof(d); return `<div class="rc"><div class="t">${d.name}</div><div class="s">${d.id} · ${d.axis}</div>
+    <div class="rgrid">${SEL().map(d=>{ const p=asof(d); return `<div class="rc"><div class="t">${d.name}</div><div class="s">${d.axis} · ${tagOf(d)}</div>
       <div style="display:flex;align-items:center;gap:6px;margin:4px 0">${ring(p,d)}<div>${lvChip(d,p)}<div class="s" style="margin-top:4px">${d.fresh}<br>${d.validation}</div></div></div>${bandSpark(d,160,34)}</div>` }).join('')}</div>
     ${pc('가장 "대시보드다운" 모습입니다. 카드 하나에 현재 수준, 경고 단계, 최근 10년 흐름, 자료 상태가 다 들어가고, 휴대폰에서 두 줄 격자로 훑기 좋습니다.','과거 수십 년 맥락은 10년 차트로만 보입니다. 지표 수가 많으면(23개) 스크롤이 길어집니다. 링은 막대보다 크기 비교가 조금 부정확합니다.')}`;
 }
@@ -137,7 +142,7 @@ function secB(){
 /* ---------- C. Distribution + now (ridgeline) ---------- */
 function secC(){
   const W = Math.min($('#C').clientWidth-32, 1060), H = 58;
-  const rows = CORE.map(d=>{ const vals=d.series.map(r=>r[1]).filter(v=>v!=null); if(vals.length<20) return '';
+  const rows = SEL().map(d=>{ const vals=d.series.map(r=>r[1]).filter(v=>v!=null); if(vals.length<20) return '';
     const lo=Math.min(...vals), hi=Math.max(...vals), nb = mobile()?36:60, bw=(hi-lo)/nb||1, cnt=new Array(nb).fill(0);
     vals.forEach(v=>cnt[Math.min(nb-1,Math.floor((v-lo)/bw))]++);
     const sm = cnt.map((c,i)=>(cnt[i-1]||0)*.25+c*.5+(cnt[i+1]||0)*.25), mx=Math.max(...sm);
@@ -151,7 +156,7 @@ function secC(){
     CRISES.forEach(c=>{ const r=map[c.m]; if(r&&r[1]!=null) g+=`<line x1="${X(r[1])}" x2="${X(r[1])}" y1="${H-12}" y2="${H-4}" stroke="var(--series-2)" stroke-width="2"><title>${c.peak} 직전: ${fmt(r[1],3)}</title></line>` });
     g+=`<line x1="${X(cur)}" x2="${X(cur)}" y1="4" y2="${H-14}" stroke="var(--text-primary)" stroke-width="2"/><circle cx="${X(cur)}" cy="4" r="3.5" fill="var(--text-primary)"/>`;
     g+=`<text x="6" y="${H}" >${fmt(lo,2)}</text><text x="${W-6}" y="${H}" text-anchor="end">${fmt(hi,2)}</text>`;
-    return `<div class="drow"><div class="hd"><span>${d.name} <span class="note">${d.id}</span></span><span>${lvChip(d,p)} <b>${fmt(cur,3)}</b> <span class="note">pct ${fmt(p)}</span></span></div><svg width="${W}" height="${H+2}">${g}</svg></div>` }).join('');
+    return `<div class="drow"><div class="hd"><span>${d.name} <span class="note">${tagOf(d)}</span></span><span>${lvChip(d,p)} <b>${fmt(cur,3)}</b> <span class="note">pct ${fmt(p)}</span></span></div><svg width="${W}" height="${H+2}">${g}</svg></div>` }).join('');
   $('#C').innerHTML = `<h2>C · Distribution + now<span class="tag">ridgeline</span></h2>
     <p class="sub">각 지표 원값의 전체 역사 분포(곡선) 위에 ${AM} 값을 검은 선으로 그렸습니다. 곡선 아래 회색 부분이 현재보다 높았던 시기의 비중입니다. 아래쪽 주황 눈금은 과거 20% 하락 직전 달의 값입니다.</p>
     <div class="legend"><span><i style="width:2px;height:12px;background:var(--text-primary)"></i>now</span><span><i style="width:2px;height:10px;background:var(--series-2)"></i>past crisis months</span></div>
@@ -162,7 +167,7 @@ function secC(){
 /* ---------- D. Now vs past crises (dot plot) ---------- */
 function secD(){
   const W = Math.min($('#D').clientWidth-32, 1060), H = 40, X = p => 8+p/100*(W-16);
-  const rows = CORE.map(d=>{ const map={}; d.series.forEach(r=>map[r[0]]=r); const p=asof(d);
+  const rows = SEL().map(d=>{ const map={}; d.series.forEach(r=>map[r[0]]=r); const p=asof(d);
     const cs = CRISES.map(c=>({...c, p: map[c.m]?.[2]})).filter(c=>c.p!=null), ps=cs.map(c=>c.p).sort((a,b)=>a-b);
     const med = ps.length ? ps[Math.floor(ps.length/2)] : null, q1=ps[Math.floor(ps.length*.25)], q3=ps[Math.floor(ps.length*.75)];
     let g=`<rect x="${X(0)}" y="${H/2-3}" width="${X(100)-X(0)}" height="6" rx="3" fill="var(--track)"/>`;
@@ -172,7 +177,7 @@ function secD(){
     if(med!=null) g+=`<line x1="${X(med)}" x2="${X(med)}" y1="${H/2-10}" y2="${H/2+10}" stroke="var(--series-2)" stroke-width="2.5"/>`;
     g+=`<circle class="cd" data-t="now ${AM} · pct ${fmt(p)}" cx="${X(p)}" cy="${H/2}" r="8" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2.5"/>`;
     const diff = med!=null ? p-med : null;
-    return `<div class="drow"><div class="hd"><span>${d.name} <span class="note">${d.id}</span></span><span class="note">now <b style="color:var(--text-primary)">${fmt(p)}</b> · 위기 직전 중앙값 <b style="color:var(--text-primary)">${fmt(med)}</b>${diff!=null?` (${diff>=0?'+':''}${fmt(diff)})`:''}</span></div><svg width="${W}" height="${H}">${g}</svg></div>` }).join('');
+    return `<div class="drow"><div class="hd"><span>${d.name} <span class="note">${tagOf(d)}</span></span><span class="note">now <b style="color:var(--text-primary)">${fmt(p)}</b> · 위기 직전 중앙값 <b style="color:var(--text-primary)">${fmt(med)}</b>${diff!=null?` (${diff>=0?'+':''}${fmt(diff)})`:''}</span></div><svg width="${W}" height="${H}">${g}</svg></div>` }).join('');
   $('#D').innerHTML = `<h2>D · Now vs past crises<span class="tag">dot plot</span></h2>
     <p class="sub">가로축은 percentile 0–100입니다. 주황 점은 과거 20% 이상 하락이 시작되기 직전 달의 값, 주황 띠는 그 가운데 절반이 모인 구간, 주황 세로선은 중앙값, 큰 파란 점이 ${AM} 값입니다. 점을 누르면 어느 위기인지 나옵니다.</p>
     <div class="legend"><span><i style="width:10px;height:10px;border-radius:50%;background:var(--series-1)"></i>now</span><span><i style="width:8px;height:8px;border-radius:50%;background:var(--series-2)"></i>위기 직전 달</span><span><i style="width:2px;height:12px;background:var(--series-2)"></i>중앙값</span></div>
@@ -181,7 +186,9 @@ function secD(){
   $('#D').querySelectorAll('.cd').forEach(c=>{ c.addEventListener('pointermove',e=>showTip(e,c.dataset.t)); c.addEventListener('pointerdown',e=>showTip(e,c.dataset.t)); c.addEventListener('pointerleave',hideTip) });
 }
 
-function render(){ $('#main').innerHTML = `<p class="note" style="margin:0 0 12px">개별 지표를 보여 주는 네 가지 방식을 실제 자료(${AM} 기준, Core 8개, A는 23개 전부)로 그린 비교용 페이지입니다. 매일 자료와 함께 갱신됩니다.</p>`+['A','B','C','D'].map(k=>`<section class="card" id="${k}"></section>`).join('');
+function render(){ const n = SEL().length; $('#main').innerHTML = `<p class="note" style="margin:0 0 8px">개별 지표를 보여 주는 네 가지 방식을 실제 자료(${AM} 기준)로 그린 비교용 페이지입니다. 아래에서 고른 지표 ${n}개가 네 섹션에 모두 나옵니다. 매일 자료와 함께 갱신됩니다.</p>
+  <div class="seg" style="margin:0 0 12px">${SELS.map(([k,l,f])=>`<button class="btn ${vSel===k?'on':''}" onclick="vSel='${k}';render()">${l} ${D.indicators.filter(f).length}</button>`).join('')}</div>
+  <p class="note" style="margin:-4px 0 12px">Grade는 문헌 근거 등급입니다. A는 상위 학술지 게재, 표본 외 검증, 독립 재현, 공개 자료를 모두 갖춘 지표이고, B는 표본 외 검증은 있으나 재현이 제한적이거나 출판 뒤 약해진 지표, C는 표본 내 근거 위주이거나 워킹페이퍼 수준인 지표입니다. C 지표는 사전 등록 밖 추가 분석(add-on)으로 검정했고 종합 점수에는 들어가지 않습니다.</p>`+['A','B','C','D'].map(k=>`<section class="card" id="${k}"></section>`).join('');
   secA(); secB(); secC(); secD(); }
 $('#theme').onclick=()=>{ const r=document.documentElement; const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); r.dataset.theme=cur==='dark'?'light':'dark'; render() };
 let lw=innerWidth; addEventListener('resize',()=>{ if(Math.abs(innerWidth-lw)<40) return; lw=innerWidth; clearTimeout(window._r); window._r=setTimeout(render,150) });
