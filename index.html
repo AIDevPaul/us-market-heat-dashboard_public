@@ -113,9 +113,11 @@ function lineChart(el, rows, series, opt={}){
 function quadMap(el){
   const W = Math.min(el.clientWidth||420, 460), H = W, m = {l:40,r:12,t:12,b:34}, c = cut;
   const X = v => m.l + v*(W-m.l-m.r)/100, Y = v => m.t + (100-v)*(H-m.t-m.b)/100;
-  const all = D.composite.filter(r=>r[1]!=null&&r[2]!=null);
+  const raw = D.composite.filter(r=>r[1]!=null&&r[2]!=null);
+  const smooth = mapSpan==='all' ? 12 : 1;   // full history: trailing 12-month mean so the path stays readable
+  const all = smooth===1 ? raw : raw.map((r,i)=>{ const w=raw.slice(Math.max(0,i-smooth+1),i+1); const o=[...r]; o[1]=w.reduce((a,b)=>a+b[1],0)/w.length; o[2]=w.reduce((a,b)=>a+b[2],0)/w.length; o.ma=true; return o });
   const span = mapSpan==='all' ? all.length : +mapSpan;
-  const trail = all.slice(-span), recent = all.slice(-24);
+  const trail = all.slice(-span);
   let g = '';
   [[0,c,c,100,'냉각·패닉'],[c,100,c,100,'과열·긴장'],[0,c,0,c,'중립'],[c,100,0,c,'과열·평온']].forEach(([x0,x1,y0,y1,l])=>{
     g+=`<rect x="${X(x0)}" y="${Y(y1)}" width="${X(x1)-X(x0)}" height="${Y(y0)-Y(y1)}" fill="${l===quadOf(D.current.heat,D.current.stress)?'var(--chip)':'transparent'}" stroke="var(--grid)"/>
@@ -123,14 +125,16 @@ function quadMap(el){
   for(const v of [0,50,100]){ g+=`<text x="${X(v)}" y="${H-16}" text-anchor="middle">${v}</text><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>` }
   g+=`<text x="${(m.l+W-m.r)/2}" y="${H-2}" text-anchor="middle">Heat →</text><text x="12" y="${(m.t+H-m.b)/2}" transform="rotate(-90 12 ${(m.t+H-m.b)/2})" text-anchor="middle">Stress →</text>`;
   const pts = [];
-  if(span > 24){ trail.slice(0, -24).forEach(r=>{ pts.push(r); g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="2.5" fill="var(--text-secondary)" opacity=".28"/>` }) }
-  let d=''; recent.forEach((r,i)=>d+=(i?'L':'M')+X(r[1]).toFixed(1)+' '+Y(r[2]).toFixed(1));
-  g+=`<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="1.5" opacity=".45"/>`;
+  // whole selected period as one connected trajectory; opacity and width grow from oldest to newest month
+  const n = trail.length, op = i => n<2 ? 1 : (n>200?0.06:0.12) + (n>200?0.89:0.83)*Math.pow(i/(n-1), n>200?3:1.5), sw = i => n>120 ? 0.8 + 1.2*i/(n-1) : 1.5;
+  for(let i=1;i<n;i++){ const p=trail[i-1], r=trail[i]; g+=`<line x1="${X(p[1]).toFixed(1)}" y1="${Y(p[2]).toFixed(1)}" x2="${X(r[1]).toFixed(1)}" y2="${Y(r[2]).toFixed(1)}" stroke="var(--series-1)" stroke-width="${sw(i).toFixed(2)}" stroke-linecap="round" opacity="${op(i).toFixed(3)}"/>` }
+  trail.slice(0,-1).forEach((r,i)=>{ pts.push(r); g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="${n>120?2.2:3.5}" fill="var(--series-1)" opacity="${op(i).toFixed(3)}"/>` });
   if(showPeaks){ const byM={}; all.forEach(r=>byM[r[0]]=r);
     D.events.forEach(e=>{ const [y,mo]=e.peak.split('-').map(Number); const pm = mo===1?`${y-1}-12`:`${y}-${String(mo-1).padStart(2,'0')}`; const r=byM[pm]; if(!r||r[0]<trail[0][0]) return;
       pts.push(Object.assign([...r],{peak:e})); g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="6" fill="none" stroke="var(--series-2)" stroke-width="2"/><text x="${X(r[1])>W-50?X(r[1])-9:X(r[1])+9}" y="${Y(r[2])-6}" text-anchor="${X(r[1])>W-50?'end':'start'}" style="fill:var(--text-primary)">${e.peak.slice(0,4)}</text>` }) }
-  recent.forEach((r,i)=>{ const last=i===recent.length-1; pts.push(r); g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="${last?7:4}" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" opacity="${last?1:.55}"/>` });  el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Heat by Stress map">${g}</svg>`;
-  el.querySelectorAll('circle').forEach(cn=>{ cn.addEventListener('mousemove',e=>{ const r=trail[+cn.dataset.i]; showTip(e,`<b>${r[0]}</b><br>Heat ${fmt(r[1],0)} · Stress ${fmt(r[2],0)}`)}); cn.addEventListener('mouseleave',hideTip) });
+  { const r=trail[n-1]; pts.push(r); const right=X(r[1])>W-60; g+=`<circle data-i="${pts.length-1}" cx="${X(r[1])}" cy="${Y(r[2])}" r="7" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><text x="${right?X(r[1])-10:X(r[1])+10}" y="${Y(r[2])+18}" text-anchor="${right?'end':'start'}" style="fill:var(--text-primary);font-weight:600">${r[0]}</text>` }
+  el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="Heat by Stress map">${g}</svg>`;
+  el.querySelectorAll('circle').forEach(cn=>{ cn.addEventListener('mousemove',e=>{ const r=pts[+cn.dataset.i]; showTip(e,`<b>${r[0]}</b>${r.peak?' · 20% 하락 직전 달 (peak '+r.peak.peak+', '+fmt(r.peak.depth*100,0)+'%)':''}<br>Heat ${fmt(r[1],0)} · Stress ${fmt(r[2],0)}${r.ma?' (12개월 평균)':''}`)}); cn.addEventListener('mouseleave',hideTip) });
 }
 
 function spark(vals, w=140, h=30){
@@ -164,7 +168,7 @@ function overview(){
     <div class="card"><h2>Heat × Stress map</h2>
       <div class="filters">${[['24','24개월'],['60','5년'],['120','10년'],['all','전체 ('+D.composite[0][0].slice(0,4)+'–)']].map(([k,l])=>`<button class="btn" style="${mapSpan===k?'font-weight:700':''}" onclick="mapSpan='${k}';overview()">${l}</button>`).join('')}
         <label class="note"><input type="checkbox" ${showPeaks?'checked':''} onchange="showPeaks=this.checked;overview()"> 과거 20% 하락 직전 달 표시</label></div>
-      <p class="note" style="margin:0 0 6px">파란 점은 최근 24개월 궤적, 회색 점은 그 이전 달, 주황 원은 20% 이상 drawdown이 시작되기 직전 달입니다.</p><div id="quad"></div></div>
+      <p class="note" style="margin:0 0 6px">선은 고른 기간의 월별 궤적입니다. 오래된 달일수록 흐리고 최근 달일수록 진하며, 큰 점이 현재입니다. 전체 기간은 달마다 흔들림이 커서 직전 12개월 평균으로 그립니다. 주황 원은 20% 이상 drawdown이 시작되기 직전 달입니다.</p><div id="quad"></div></div>
     <div class="card"><h2>분면별 과거 결과 (1960–2026)</h2>
       <table><tr><th>Quadrant</th><th>Months</th><th>24m 내 −20%</th><th>12m excess return</th><th>Next-month vol (median)</th></tr>${qrows}</table>
       <p class="note">같은 분면에 있던 과거 달의 평균입니다. 분면과 구성 지표를 이 기간 결과를 보고 골랐기 때문에 표본 내 수치이며, 독립 검증은 2027년 이후 자료로 합니다.</p></div>
