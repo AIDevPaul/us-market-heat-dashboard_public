@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indicator visual options · preview</title>
+<style>
+.viz-root{color-scheme:light;--bg:#f4f4f2;--surface-1:#fff;--surface-2:#fafaf8;--text-primary:#191919;--text-secondary:#666;--grid:#e6e6e6;--axis:#bdbdbd;--track:#ececea;
+--series-1:#257de0;--series-2:#f47230;--mid:#d9d9d6;--good:#0aac23;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;--chip:#efefed;--lo:#257de0;--hi:#e0491f}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--bg:#0f0f0f;--surface-1:#191919;--surface-2:#1e1e1e;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#4a4a4a;--track:#2a2a2a;
+--series-1:#338ced;--series-2:#e76624;--mid:#3a3a3a;--chip:#262626;--lo:#3d8fef;--hi:#f0602a}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--bg:#0f0f0f;--surface-1:#191919;--surface-2:#1e1e1e;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#4a4a4a;--track:#2a2a2a;
+--series-1:#338ced;--series-2:#e76624;--mid:#3a3a3a;--chip:#262626;--lo:#3d8fef;--hi:#f0602a}
+*{box-sizing:border-box} body{margin:0}
+.viz-root{background:var(--bg);color:var(--text-primary);font:14px/1.55 -apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:var(--surface-1);border-bottom:1px solid var(--grid);padding:10px 16px}
+header h1{font-size:15px;margin:0} header .note a{color:var(--series-1)}
+.jump{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+.jump a{flex:none;text-decoration:none;color:var(--text-primary);border:1px solid var(--grid);border-radius:999px;padding:4px 11px;font-size:12.5px}
+main{max-width:1100px;margin:0 auto;padding:14px 14px 80px}
+.card{background:var(--surface-1);border:1px solid var(--grid);border-radius:14px;padding:16px;margin-bottom:16px;scroll-margin-top:100px}
+.card h2{font-size:16px;margin:0 0 2px} .tag{font-size:11.5px;color:var(--text-secondary);font-weight:500;margin-left:6px}
+.sub{color:var(--text-secondary);font-size:12.5px;margin:0 0 12px}
+.note{color:var(--text-secondary);font-size:12px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;margin-top:12px;border-top:1px solid var(--grid);padding-top:10px}
+.pc b{display:block;font-size:12px;color:var(--text-secondary)}
+@media (max-width:560px){.pc{grid-template-columns:1fr}}
+.btn{border:1px solid var(--grid);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;cursor:pointer;min-height:30px}
+.btn.on{background:var(--text-primary);color:var(--surface-1)}
+.seg{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap;align-items:center}
+svg text{fill:var(--text-secondary);font-size:10.5px}
+svg{display:block}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--axis);border-radius:8px;padding:6px 9px;font-size:12px;display:none;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.2);max-width:240px}
+/* A stripes */
+.srow{display:grid;grid-template-columns:118px 1fr 34px;gap:8px;align-items:center;margin:3px 0}
+.srow .nm{font-size:12px;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.srow .nm small{display:block;color:var(--text-secondary);font-size:10.5px}
+.srow .v{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.srow{grid-template-columns:84px 1fr 28px;gap:6px}}
+.scale{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--lo),var(--mid) 50%,var(--hi));margin:4px 0 2px}
+/* B rings */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+@media (max-width:560px){.rgrid{grid-template-columns:1fr 1fr;gap:8px}}
+.rc{background:var(--surface-2);border:1px solid var(--grid);border-radius:12px;padding:10px}
+.rc .t{font-size:12px;font-weight:600;line-height:1.25;height:30px;overflow:hidden}
+.rc .s{font-size:10.5px;color:var(--text-secondary)}
+/* C/D rows */
+.drow{padding:8px 0;border-top:1px solid var(--grid)}
+.drow .hd{display:flex;justify-content:space-between;font-size:12.5px;gap:8px}
+.drow .hd b{font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--chip)}
+.chip i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary);margin:0 0 8px;align-items:center}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.rec{border:2px solid var(--series-1)}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header><h1>Indicator visual options <span class="note">· preview, 메인 화면은 그대로입니다 · <a href="./">← dashboard</a></span></h1>
+<div class="jump"><a href="#A">A Percentile stripes</a><a href="#B">B Ring cards</a><a href="#C">C Distribution + now</a><a href="#D">D vs past crises</a><button class="btn" id="theme">◐ theme</button></div></header>
+<main id="main"></main>
+<div class="tip" id="tip"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.DATA, $ = s=>document.querySelector(s), tip=$('#tip');
+const mobile = ()=>innerWidth<600;
+const fmt=(x,d=0)=>x==null||isNaN(x)?'–':Number(x).toFixed(d);
+const CORE = D.indicators.filter(d=>d.role==='Core');
+const AM = D.as_of.slice(0,7);
+const asof = d => { const r=d.series.find(r=>r[0]===AM); return r ? r[2] : d.pct };
+function showTip(e,h){ tip.innerHTML=h; tip.style.display='block'; const x=Math.max(6,Math.min(e.clientX+12,innerWidth-tip.offsetWidth-6)); let y=e.clientY+14; if(y+tip.offsetHeight>innerHeight-6) y=e.clientY-tip.offsetHeight-10; tip.style.left=x+'px'; tip.style.top=y+'px' }
+function hideTip(){ tip.style.display='none' } addEventListener('scroll',hideTip,{passive:true});
+function css(v){ return getComputedStyle($('.viz-root')).getPropertyValue(v).trim() }
+function hex2rgb(h){ h=h.replace('#',''); return [0,2,4].map(i=>parseInt(h.substr(i,2),16)) }
+// diverging: blue (low) – neutral – orange-red (high), midpoint 50
+function divColor(p){ if(p==null) return 'transparent'; const lo=hex2rgb(css('--lo')), mid=hex2rgb(css('--mid')), hi=hex2rgb(css('--hi'));
+  const t = p<50 ? (50-p)/50 : (p-50)/50, a = p<50 ? lo : hi; const k = Math.pow(t, .9);
+  return `rgb(${mid.map((m,i)=>Math.round(m+(a[i]-m)*k)).join(',')})` }
+function level(p){ if(p==null) return ['–',null]; if(p>=90) return ['Extreme','critical']; if(p>=70) return ['Elevated','serious']; if(p>=30) return ['Normal',null]; return ['Low',null] }
+function lvChip(d,p){ const [l,k]=level(p); return d.risk&&k ? `<span class="chip"><i style="background:var(--${k})"></i>${l}</span>` : `<span class="chip">${d.risk?l:'기대수익 지표'}</span>` }
+const prevMonth = s => { const [y,m]=s.split('-').map(Number); return m===1?`${y-1}-12`:`${y}-${String(m-1).padStart(2,'0')}` };
+const CRISES = D.events.map(e=>({peak:e.peak, m:prevMonth(e.peak), depth:e.depth}));
+function pc(pro,con){ return `<div class="pc"><div><b>장점</b>${pro}</div><div><b>단점</b>${con}</div></div>` }
+
+/* ---------- A. Percentile stripes (heatmap timeline) ---------- */
+let aSpan = null;
+function secA(){
+  if(aSpan==null) aSpan = mobile()?15:30;
+  const months = []; { const [y,m]=AM.split('-').map(Number); for(let i=aSpan*12-1;i>=0;i--){ const t=y*12+(m-1)-i; months.push(`${Math.floor(t/12)}-${String(t%12+1).padStart(2,'0')}`) } }
+  const rows = D.indicators.filter(d=>d.role!=='Display' || true).sort((a,b)=>({Heat:0,Stress:1,Background:2}[a.axis]-{Heat:0,Stress:1,Background:2}[b.axis]) || ({Core:0,Support:1,Display:2}[a.role]-{Core:0,Support:1,Display:2}[b.role]));
+  let lastAxis='';
+  const html = rows.map((d,ri)=>{ const map={}; d.series.forEach(r=>map[r[0]]=r[2]); const p=asof(d);
+    const head = d.axis!==lastAxis ? `<div class="note" style="margin:10px 0 2px;font-weight:650;text-transform:uppercase;letter-spacing:.04em">${lastAxis=d.axis}</div>` : '';
+    return head+`<div class="srow"><div class="nm" title="${d.name}">${d.name}<small>${d.id} · ${d.role}</small></div><div class="strip" data-k="${d.key}" style="height:${d.role==='Core'?18:12}px"></div><div class="v">${fmt(p)}</div></div>` }).join('');
+  const ev = CRISES.filter(c=>c.m>=months[0]);
+  $('#A').innerHTML = `<h2>A · Percentile stripes<span class="tag">heatmap timeline</span></h2>
+    <p class="sub">한 줄이 한 지표, 한 칸이 한 달입니다. 색은 그 달의 historical percentile로, 파랑은 낮음, 회색은 중간, 주황·빨강은 높음입니다. 위쪽 ▼는 20% 이상 하락이 시작되기 직전 달입니다. 칸을 누르면 값이 나옵니다.</p>
+    <div class="seg">${[10,15,30,50].map(n=>`<button class="btn ${aSpan===n?'on':''}" onclick="aSpan=${n};secA()">${n}y</button>`).join('')}
+      <div style="flex:1;min-width:140px;max-width:240px;margin-left:8px"><div class="scale"></div><div class="note" style="display:flex;justify-content:space-between"><span>0</span><span>50</span><span>100</span></div></div></div>
+    <div class="srow" style="margin-bottom:0"><div></div><div id="aTop" style="height:16px"></div><div></div></div>${html}
+    <div class="srow"><div></div><div id="aAxis" style="height:14px"></div><div></div></div>
+    ${pc('23개 지표의 수십 년 흐름을 한 화면에 담습니다. 여러 지표가 동시에 달아오른 시기(2000년, 2021년 등)가 색 덩어리로 바로 보입니다. 휴대폰 세로 화면에서도 줄 수만 늘어날 뿐 잘 읽힙니다.','정확한 값은 눌러야 보입니다. 색 단계 차이를 숫자로 읽기는 어렵고, 기대수익 지표(높을수록 좋은 것)도 같은 색을 써서 의미를 구분해야 합니다.')}`;
+  const W = $('#A .strip').clientWidth, cw = W/months.length;
+  $('#A').querySelectorAll('.strip').forEach(el=>{ const d=D.indicators.find(x=>x.key===el.dataset.k), map={}; d.series.forEach(r=>map[r[0]]=r); const h=el.clientHeight;
+    let g=''; months.forEach((m,i)=>{ const r=map[m]; if(r) g+=`<rect x="${(i*cw).toFixed(2)}" y="0" width="${(cw+.4).toFixed(2)}" height="${h}" fill="${divColor(r[2])}"/>` });
+    el.innerHTML=`<svg width="${W}" height="${h}" style="border-radius:3px">${g}</svg>`;
+    el.firstChild.addEventListener('pointermove',e=>{ const b=el.getBoundingClientRect(), i=Math.floor((e.clientX-b.left)/cw), m=months[i], r=map[m]; showTip(e,`<b>${d.name}</b><br>${m}: ${r?'percentile <b>'+fmt(r[2])+'</b>':'자료 없음'}`) });
+    el.firstChild.addEventListener('pointerdown',e=>el.firstChild.dispatchEvent(new PointerEvent('pointermove',e)));
+    el.firstChild.addEventListener('pointerleave',hideTip) });
+  let t=''; ev.forEach(c=>{ const i=months.indexOf(c.m); if(i>=0) t+=`<path d="M${i*cw+cw/2-4} 4 L${i*cw+cw/2+4} 4 L${i*cw+cw/2} 12Z" fill="var(--text-primary)"><title>${c.peak}</title></path>` });
+  $('#aTop').innerHTML=`<svg width="${W}" height="16">${t}</svg>`;
+  let ax=''; const step = aSpan>30?10:aSpan>12?5:2; months.forEach((m,i)=>{ if(m.endsWith('-01') && (+m.slice(0,4))%step===0) ax+=`<text x="${i*cw}" y="11" text-anchor="middle">${m.slice(0,4)}</text>` });
+  $('#aAxis').innerHTML=`<svg width="${W}" height="14" style="overflow:visible">${ax}</svg>`;
+}
+
+/* ---------- B. Ring cards ---------- */
+function ring(p, d){ const R=30, C=2*Math.PI*R, k=level(p)[1], col = d.risk&&k ? `var(--${k})` : 'var(--series-1)';
+  return `<svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="${R}" fill="none" stroke="var(--track)" stroke-width="7"/>
+  <circle cx="38" cy="38" r="36" fill="none" stroke="var(--critical)" stroke-width="2" stroke-dasharray="${2*Math.PI*36*.3} ${2*Math.PI*36}" stroke-dashoffset="${-2*Math.PI*36*.7}" transform="rotate(-90 38 38)" opacity=".55"/>
+  <circle cx="38" cy="38" r="${R}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 38 38)"/>
+  <text x="38" y="44" text-anchor="middle" style="font-size:19px;font-weight:700;fill:var(--text-primary)">${fmt(p)}</text></svg>` }
+function bandSpark(d, w, h){ const s=d.series.slice(-120); if(s.length<2) return ''; const X=i=>i*w/(s.length-1), Y=v=>h-2-(v/100)*(h-4);
+  let path='', pen=false; s.forEach((r,i)=>{ if(r[2]==null){pen=false;return} path+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(r[2]).toFixed(1); pen=true });
+  const area = path ? path + `L${X(s.length-1)} ${h}L0 ${h}Z` : '';
+  return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><rect x="0" y="${Y(100)}" width="${w}" height="${Y(70)-Y(100)}" fill="var(--serious)" opacity=".12"/>
+    <line x1="0" x2="${w}" y1="${Y(50)}" y2="${Y(50)}" stroke="var(--grid)" stroke-dasharray="2 3"/><path d="${area}" fill="var(--series-1)" opacity=".12"/><path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>` }
+function secB(){
+  $('#B').innerHTML = `<h2>B · Ring cards<span class="tag">radial gauge + 10y band sparkline</span></h2>
+    <p class="sub">지표마다 카드 하나. 링은 ${AM} 기준 percentile, 바깥 빨간 호는 70–100 구간입니다. 아래 작은 차트는 최근 10년 percentile이고 옅은 주황 띠가 70 이상 구간입니다.</p>
+    <div class="rgrid">${CORE.map(d=>{ const p=asof(d); return `<div class="rc"><div class="t">${d.name}</div><div class="s">${d.id} · ${d.axis}</div>
+      <div style="display:flex;align-items:center;gap:6px;margin:4px 0">${ring(p,d)}<div>${lvChip(d,p)}<div class="s" style="margin-top:4px">${d.fresh}<br>${d.validation}</div></div></div>${bandSpark(d,160,34)}</div>` }).join('')}</div>
+    ${pc('가장 "대시보드다운" 모습입니다. 카드 하나에 현재 수준, 경고 단계, 최근 10년 흐름, 자료 상태가 다 들어가고, 휴대폰에서 두 줄 격자로 훑기 좋습니다.','과거 수십 년 맥락은 10년 차트로만 보입니다. 지표 수가 많으면(23개) 스크롤이 길어집니다. 링은 막대보다 크기 비교가 조금 부정확합니다.')}`;
+}
+
+/* ---------- C. Distribution + now (ridgeline) ---------- */
+function secC(){
+  const W = Math.min($('#C').clientWidth-32, 1060), H = 58;
+  const rows = CORE.map(d=>{ const vals=d.series.map(r=>r[1]).filter(v=>v!=null); if(vals.length<20) return '';
+    const lo=Math.min(...vals), hi=Math.max(...vals), nb = mobile()?36:60, bw=(hi-lo)/nb||1, cnt=new Array(nb).fill(0);
+    vals.forEach(v=>cnt[Math.min(nb-1,Math.floor((v-lo)/bw))]++);
+    const sm = cnt.map((c,i)=>(cnt[i-1]||0)*.25+c*.5+(cnt[i+1]||0)*.25), mx=Math.max(...sm);
+    const X = v => 6+(v-lo)/(hi-lo||1)*(W-12), Y = c => H-14-(c/mx)*(H-20);
+    let path=`M${X(lo)} ${H-14}`; sm.forEach((c,i)=>path+=`L${X(lo+(i+.5)*bw).toFixed(1)} ${Y(c).toFixed(1)}`); path+=`L${X(hi)} ${H-14}Z`;
+    const ar = d.series.find(r=>r[0]===AM) || d.series[d.series.length-1], cur = ar[1], p = ar[2];
+    const map={}; d.series.forEach(r=>map[r[0]]=r);
+    let g=`<path d="${path}" fill="${divColor(p)}" opacity=".35"/><path d="${path}" fill="none" stroke="var(--axis)"/>`;
+    // shade the part of the curve above the current value
+    g+=`<clipPath id="cl${d.key}"><rect x="${X(cur)}" y="0" width="${W}" height="${H}"/></clipPath><path d="${path}" fill="var(--text-secondary)" opacity=".18" clip-path="url(#cl${d.key})"/>`;
+    CRISES.forEach(c=>{ const r=map[c.m]; if(r&&r[1]!=null) g+=`<line x1="${X(r[1])}" x2="${X(r[1])}" y1="${H-12}" y2="${H-4}" stroke="var(--series-2)" stroke-width="2"><title>${c.peak} 직전: ${fmt(r[1],3)}</title></line>` });
+    g+=`<line x1="${X(cur)}" x2="${X(cur)}" y1="4" y2="${H-14}" stroke="var(--text-primary)" stroke-width="2"/><circle cx="${X(cur)}" cy="4" r="3.5" fill="var(--text-primary)"/>`;
+    g+=`<text x="6" y="${H}" >${fmt(lo,2)}</text><text x="${W-6}" y="${H}" text-anchor="end">${fmt(hi,2)}</text>`;
+    return `<div class="drow"><div class="hd"><span>${d.name} <span class="note">${d.id}</span></span><span>${lvChip(d,p)} <b>${fmt(cur,3)}</b> <span class="note">pct ${fmt(p)}</span></span></div><svg width="${W}" height="${H+2}">${g}</svg></div>` }).join('');
+  $('#C').innerHTML = `<h2>C · Distribution + now<span class="tag">ridgeline</span></h2>
+    <p class="sub">각 지표 원값의 전체 역사 분포(곡선) 위에 ${AM} 값을 검은 선으로 그렸습니다. 곡선 아래 회색 부분이 현재보다 높았던 시기의 비중입니다. 아래쪽 주황 눈금은 과거 20% 하락 직전 달의 값입니다.</p>
+    <div class="legend"><span><i style="width:2px;height:12px;background:var(--text-primary)"></i>now</span><span><i style="width:2px;height:10px;background:var(--series-2)"></i>past crisis months</span></div>
+    ${rows}
+    ${pc('percentile이라는 숫자 대신 "지금이 역사 분포에서 어디쯤인지"를 그림으로 보여 줍니다. 꼬리 끝에 있는지(CAPE처럼), 위기 직전 값들과 겹치는지가 직관적으로 보입니다.','분포는 전체 기간 기준이라 화면의 percentile(그 시점까지의 expanding)과 조금 다를 수 있습니다. 시간 흐름은 보이지 않습니다. 원값 단위가 지표마다 달라 서로 비교는 못 합니다.')}`;
+}
+
+/* ---------- D. Now vs past crises (dot plot) ---------- */
+function secD(){
+  const W = Math.min($('#D').clientWidth-32, 1060), H = 40, X = p => 8+p/100*(W-16);
+  const rows = CORE.map(d=>{ const map={}; d.series.forEach(r=>map[r[0]]=r); const p=asof(d);
+    const cs = CRISES.map(c=>({...c, p: map[c.m]?.[2]})).filter(c=>c.p!=null), ps=cs.map(c=>c.p).sort((a,b)=>a-b);
+    const med = ps.length ? ps[Math.floor(ps.length/2)] : null, q1=ps[Math.floor(ps.length*.25)], q3=ps[Math.floor(ps.length*.75)];
+    let g=`<rect x="${X(0)}" y="${H/2-3}" width="${X(100)-X(0)}" height="6" rx="3" fill="var(--track)"/>`;
+    for(const t of [50,70,90]) g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${H/2-8}" y2="${H/2+8}" stroke="var(--grid)"/>`;
+    if(ps.length>2) g+=`<rect x="${X(q1)}" y="${H/2-7}" width="${Math.max(2,X(q3)-X(q1))}" height="14" rx="4" fill="var(--series-2)" opacity=".18"/>`;
+    cs.forEach((c,i)=>{ g+=`<circle class="cd" data-t="${c.peak} 직전 · pct ${fmt(c.p)} · 이후 ${fmt(c.depth*100)}%" cx="${X(c.p)}" cy="${H/2+((i%3)-1)*5}" r="4" fill="var(--series-2)" opacity=".75" stroke="var(--surface-1)" stroke-width="1"/>` });
+    if(med!=null) g+=`<line x1="${X(med)}" x2="${X(med)}" y1="${H/2-10}" y2="${H/2+10}" stroke="var(--series-2)" stroke-width="2.5"/>`;
+    g+=`<circle class="cd" data-t="now ${AM} · pct ${fmt(p)}" cx="${X(p)}" cy="${H/2}" r="8" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2.5"/>`;
+    const diff = med!=null ? p-med : null;
+    return `<div class="drow"><div class="hd"><span>${d.name} <span class="note">${d.id}</span></span><span class="note">now <b style="color:var(--text-primary)">${fmt(p)}</b> · 위기 직전 중앙값 <b style="color:var(--text-primary)">${fmt(med)}</b>${diff!=null?` (${diff>=0?'+':''}${fmt(diff)})`:''}</span></div><svg width="${W}" height="${H}">${g}</svg></div>` }).join('');
+  $('#D').innerHTML = `<h2>D · Now vs past crises<span class="tag">dot plot</span></h2>
+    <p class="sub">가로축은 percentile 0–100입니다. 주황 점은 과거 20% 이상 하락이 시작되기 직전 달의 값, 주황 띠는 그 가운데 절반이 모인 구간, 주황 세로선은 중앙값, 큰 파란 점이 ${AM} 값입니다. 점을 누르면 어느 위기인지 나옵니다.</p>
+    <div class="legend"><span><i style="width:10px;height:10px;border-radius:50%;background:var(--series-1)"></i>now</span><span><i style="width:8px;height:8px;border-radius:50%;background:var(--series-2)"></i>위기 직전 달</span><span><i style="width:2px;height:12px;background:var(--series-2)"></i>중앙값</span></div>
+    ${rows}
+    ${pc('"지금이 과거 위기 직전과 얼마나 닮았나"라는 질문에 직접 답합니다. 어떤 지표가 위기 직전에 늘 높았고(CAPE), 어떤 지표는 위기 전에 오히려 낮았는지(업종 상관)도 함께 보여 줘 검증 결과와 맞물립니다.','위기 사례가 지표마다 6–15개뿐이라 점이 적고, 표본 크기가 작다는 점을 읽는 사람이 감안해야 합니다. 시간 흐름은 보이지 않습니다.')}`;
+  $('#D').querySelectorAll('.cd').forEach(c=>{ c.addEventListener('pointermove',e=>showTip(e,c.dataset.t)); c.addEventListener('pointerdown',e=>showTip(e,c.dataset.t)); c.addEventListener('pointerleave',hideTip) });
+}
+
+function render(){ $('#main').innerHTML = `<p class="note" style="margin:0 0 12px">개별 지표를 보여 주는 네 가지 방식을 실제 자료(${AM} 기준, Core 8개, A는 23개 전부)로 그린 비교용 페이지입니다. 매일 자료와 함께 갱신됩니다.</p>`+['A','B','C','D'].map(k=>`<section class="card" id="${k}"></section>`).join('');
+  secA(); secB(); secC(); secD(); }
+$('#theme').onclick=()=>{ const r=document.documentElement; const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); r.dataset.theme=cur==='dark'?'light':'dark'; render() };
+let lw=innerWidth; addEventListener('resize',()=>{ if(Math.abs(innerWidth-lw)<40) return; lw=innerWidth; clearTimeout(window._r); window._r=setTimeout(render,150) });
+render();
+</script>
+</body>
+</html>
