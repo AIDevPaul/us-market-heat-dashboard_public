@@ -395,7 +395,7 @@ function openInd(k){
     <h2 style="margin-top:14px;font-size:15px">Now vs past crises</h2>
     <p class="note" style="margin:0 0 6px">주황 점은 과거 20% 이상 하락이 시작되기 직전 달의 percentile, 주황 띠는 그 가운데 절반이 모인 구간, 주황 세로선은 중앙값, 파란 점은 최신 값입니다. 점을 누르면 어느 하락인지 나옵니다. 사례가 적어 참고용입니다.</p>
     <div id="dc"></div>
-    <h2 style="margin-top:14px;font-size:15px">Phase 3 validation</h2>${oos}${auc}
+    <h2 style="margin-top:14px;font-size:15px">${d.addon?'Add-on validation <span class="note">사전 등록 밖 추가 분석</span>':'Phase 3 validation'}</h2>${oos}${auc}
     <details><summary class="note">Table view (최근 36개월)</summary><div class="tw"><table><tr><th>Month</th><th class="n">Value</th><th class="n">Percentile</th></tr>${d.series.slice(-36).reverse().map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1],4)}</td><td class="n">${fmt(r[2],1)}</td></tr>`).join('')}</table></div></details>
     <p class="note" style="margin-top:10px">refs: ${d.refs||'–'}</p>`;
   $('#sheet').style.display='block'; $('#sheetbg').style.display='block'; document.body.style.overflow='hidden'; $('#sheet').scrollTop=0;
