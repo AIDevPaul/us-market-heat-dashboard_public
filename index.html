@@ -246,7 +246,7 @@ function overview(){
 
   <div class="card"><h2>Core indicators</h2><p class="sub">링은 게이지와 같은 ${D.as_of.slice(0,7)} 기준 historical percentile이고, 바깥 빨간 호는 cutoff ${cut} 이상 구간입니다. 아래 작은 차트는 최근 10년 percentile이며 옅은 주황 띠가 cutoff 이상입니다. 그 뒤 관측이 있으면 최신 값을 함께 적었습니다. 카드를 누르면 상세가 열립니다.</p>
     <div class="rgrid">${core.map(d=>rcard(d,true)).join('')}</div>
-    <div style="margin-top:10px"><button class="btn" onclick="go('indicators')">23개 지표 모두 보기 →</button></div></div>
+    <div style="margin-top:10px"><button class="btn" onclick="go('indicators')">${D.indicators.length}개 지표 모두 보기 →</button></div></div>
 
   ${stripesCard()}
 
