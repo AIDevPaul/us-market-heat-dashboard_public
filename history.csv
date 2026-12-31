@@ -1,0 +1,482 @@
+﻿date,kind,key,name,value,pct,obs,status,origin
+2026-12-19,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-19,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-19,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-19,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-19,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-19,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-19,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-19,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-19,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-19,indicator,E2_ofr,OFR Financial Stress Index,-1.294,50.3,,,backfill
+2026-12-19,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-19,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-19,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-19,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-19,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-19,indicator,D6_cor3m,Implied correlation (COR3M),13.38,4.8,,,backfill
+2026-12-19,indicator,D6_skew,Cboe SKEW,147.39,93.2,,,backfill
+2026-12-19,indicator,D5_vix_ts,VIX / VIX3M,0.8571,31.2,,,backfill
+2026-12-19,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-19,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-19,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-19,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-19,indicator,C2_aaii,AAII bull–bear spread,0.0425,44.3,,,backfill
+2026-12-19,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-19,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-19,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-19,indicator,A6_cay,cay (real-time rebuild),-0.0183,29.5,,,backfill
+2026-12-19,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-19,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-19,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-19,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-19,indicator,F1_ntfs,Near-term forward spread,-0.0309,75.2,,,backfill
+2026-12-19,daily,VIX,VIX,17.39,48.9,2026-12-18,,backfill
+2026-12-19,daily,VIX / VIX3M,VIX / VIX3M,0.857,33.2,2026-12-18,,backfill
+2026-12-19,daily,SKEW,SKEW,147.39,94.8,2026-12-18,,backfill
+2026-12-19,daily,COR3M,COR3M,13.38,4.8,2026-12-18,,backfill
+2026-12-19,daily,OFR FSI,OFR FSI,-1.29,49.6,2026-12-16,,backfill
+2026-12-20,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-20,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-20,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-20,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-20,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-20,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-20,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-20,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-20,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-20,indicator,E2_ofr,OFR Financial Stress Index,-1.294,50.3,,,backfill
+2026-12-20,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-20,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-20,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-20,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-20,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-20,indicator,D6_cor3m,Implied correlation (COR3M),13.38,4.8,,,backfill
+2026-12-20,indicator,D6_skew,Cboe SKEW,147.39,93.2,,,backfill
+2026-12-20,indicator,D5_vix_ts,VIX / VIX3M,0.8571,31.2,,,backfill
+2026-12-20,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-20,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-20,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-20,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-20,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-20,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-20,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-20,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-20,indicator,A6_cay,cay (real-time rebuild),-0.0183,29.5,,,backfill
+2026-12-20,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-20,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-20,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-20,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-20,indicator,F1_ntfs,Near-term forward spread,-0.0309,75.2,,,backfill
+2026-12-20,daily,VIX,VIX,17.39,48.9,2026-12-18,,backfill
+2026-12-20,daily,VIX / VIX3M,VIX / VIX3M,0.857,33.2,2026-12-18,,backfill
+2026-12-20,daily,SKEW,SKEW,147.39,94.8,2026-12-18,,backfill
+2026-12-20,daily,COR3M,COR3M,13.38,4.8,2026-12-18,,backfill
+2026-12-20,daily,OFR FSI,OFR FSI,-1.29,49.6,2026-12-16,,backfill
+2026-12-21,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-21,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-21,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-21,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-21,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-21,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-21,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-21,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-21,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-21,indicator,E2_ofr,OFR Financial Stress Index,-1.294,50.3,,,backfill
+2026-12-21,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-21,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-21,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-21,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-21,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-21,indicator,D6_cor3m,Implied correlation (COR3M),13.38,4.8,,,backfill
+2026-12-21,indicator,D6_skew,Cboe SKEW,147.39,93.2,,,backfill
+2026-12-21,indicator,D5_vix_ts,VIX / VIX3M,0.8571,31.2,,,backfill
+2026-12-21,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-21,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-21,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-21,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-21,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-21,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-21,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-21,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-21,indicator,A6_cay,cay (real-time rebuild),-0.0183,29.5,,,backfill
+2026-12-21,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-21,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-21,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-21,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-21,indicator,F1_ntfs,Near-term forward spread,-0.0309,75.2,,,backfill
+2026-12-21,daily,VIX,VIX,17.39,48.9,2026-12-18,,backfill
+2026-12-21,daily,VIX / VIX3M,VIX / VIX3M,0.857,33.2,2026-12-18,,backfill
+2026-12-21,daily,SKEW,SKEW,147.39,94.8,2026-12-18,,backfill
+2026-12-21,daily,COR3M,COR3M,13.38,4.8,2026-12-18,,backfill
+2026-12-21,daily,OFR FSI,OFR FSI,-1.29,49.6,2026-12-16,,backfill
+2026-12-22,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-22,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-22,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-22,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-22,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-22,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-22,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-22,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-22,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-22,indicator,E2_ofr,OFR Financial Stress Index,-1.755,40.4,,,backfill
+2026-12-22,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-22,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-22,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-22,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-22,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-22,indicator,D6_cor3m,Implied correlation (COR3M),13.03,4.0,,,backfill
+2026-12-22,indicator,D6_skew,Cboe SKEW,147.39,93.2,,,backfill
+2026-12-22,indicator,D5_vix_ts,VIX / VIX3M,0.8743,40.9,,,backfill
+2026-12-22,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-22,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-22,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-22,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-22,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-22,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-22,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-22,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-22,indicator,A6_cay,cay (real-time rebuild),-0.0183,29.5,,,backfill
+2026-12-22,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-22,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-22,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-22,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-22,indicator,F1_ntfs,Near-term forward spread,-0.0309,75.2,,,backfill
+2026-12-22,daily,VIX,VIX,17.39,48.9,2026-12-18,,backfill
+2026-12-22,daily,VIX / VIX3M,VIX / VIX3M,0.857,33.2,2026-12-18,,backfill
+2026-12-22,daily,SKEW,SKEW,147.39,94.8,2026-12-18,,backfill
+2026-12-22,daily,COR3M,COR3M,13.03,4.4,2026-12-21,,backfill
+2026-12-22,daily,OFR FSI,OFR FSI,-1.75,42.1,2026-12-17,,backfill
+2026-12-23,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-23,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-23,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-23,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-23,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-23,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-23,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-23,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-23,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-23,indicator,E2_ofr,OFR Financial Stress Index,-2.015,36.1,,,backfill
+2026-12-23,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-23,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-23,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-23,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-23,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-23,indicator,D6_cor3m,Implied correlation (COR3M),12.9,4.0,,,backfill
+2026-12-23,indicator,D6_skew,Cboe SKEW,150.7,96.4,,,backfill
+2026-12-23,indicator,D5_vix_ts,VIX / VIX3M,0.8445,22.6,,,backfill
+2026-12-23,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-23,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-23,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-23,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-23,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-23,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-23,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-23,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-23,indicator,A6_cay,cay (real-time rebuild),-0.0183,29.5,,,backfill
+2026-12-23,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-23,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-23,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-23,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-23,indicator,F1_ntfs,Near-term forward spread,0.0069,73.3,,,backfill
+2026-12-23,daily,VIX,VIX,17.0,46.4,2026-12-21,,backfill
+2026-12-23,daily,VIX / VIX3M,VIX / VIX3M,0.855,31.9,2026-12-21,,backfill
+2026-12-23,daily,SKEW,SKEW,150.7,96.5,2026-12-21,,backfill
+2026-12-23,daily,COR3M,COR3M,12.9,4.1,2026-12-22,,backfill
+2026-12-23,daily,OFR FSI,OFR FSI,-2.02,36.7,2026-12-18,,backfill
+2026-12-24,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-24,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-24,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-24,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-24,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-24,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-24,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-24,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-24,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-24,indicator,E2_ofr,OFR Financial Stress Index,-2.236,33.6,,,backfill
+2026-12-24,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-24,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-24,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-24,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-24,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-24,indicator,D6_cor3m,Implied correlation (COR3M),11.93,2.8,,,backfill
+2026-12-24,indicator,D6_skew,Cboe SKEW,152.34,97.1,,,backfill
+2026-12-24,indicator,D5_vix_ts,VIX / VIX3M,0.9055,54.8,,,backfill
+2026-12-24,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-24,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-24,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-24,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-24,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-24,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-24,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-24,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-24,indicator,A6_cay,cay (real-time rebuild),-0.0197,26.5,,,backfill
+2026-12-24,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-24,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-24,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-24,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-24,indicator,F1_ntfs,Near-term forward spread,0.0069,73.3,,,backfill
+2026-12-24,daily,VIX,VIX,17.35,48.7,2026-12-22,,backfill
+2026-12-24,daily,VIX / VIX3M,VIX / VIX3M,0.862,36.1,2026-12-22,,backfill
+2026-12-24,daily,SKEW,SKEW,152.34,97.3,2026-12-22,,backfill
+2026-12-24,daily,COR3M,COR3M,11.93,2.9,2026-12-23,,backfill
+2026-12-24,daily,OFR FSI,OFR FSI,-2.24,32.9,2026-12-21,,backfill
+2026-12-25,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-25,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-25,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-25,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-25,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-25,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-25,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-25,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-25,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-25,indicator,E2_ofr,OFR Financial Stress Index,-2.145,34.6,,,backfill
+2026-12-25,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-25,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-25,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-25,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-25,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-25,indicator,D6_cor3m,Implied correlation (COR3M),11.51,2.8,,,backfill
+2026-12-25,indicator,D6_skew,Cboe SKEW,154.8,97.7,,,backfill
+2026-12-25,indicator,D5_vix_ts,VIX / VIX3M,0.8381,18.8,,,backfill
+2026-12-25,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-25,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-25,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-25,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-25,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-25,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-25,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-25,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-25,indicator,A6_cay,cay (real-time rebuild),-0.0197,26.5,,,backfill
+2026-12-25,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-25,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-25,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-25,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-25,indicator,F1_ntfs,Near-term forward spread,0.0069,73.3,,,backfill
+2026-12-25,daily,VIX,VIX,15.68,36.6,2026-12-23,,backfill
+2026-12-25,daily,VIX / VIX3M,VIX / VIX3M,0.818,12.5,2026-12-23,,backfill
+2026-12-25,daily,SKEW,SKEW,154.8,98.2,2026-12-23,,backfill
+2026-12-25,daily,COR3M,COR3M,11.51,2.3,2026-12-24,,backfill
+2026-12-25,daily,OFR FSI,OFR FSI,-2.15,34.5,2026-12-22,,backfill
+2026-12-26,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-26,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-26,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-26,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-26,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-26,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-26,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-26,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-26,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-26,indicator,E2_ofr,OFR Financial Stress Index,-2.255,32.7,,,backfill
+2026-12-26,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-26,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-26,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-26,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-26,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-26,indicator,D6_cor3m,Implied correlation (COR3M),11.51,2.8,,,backfill
+2026-12-26,indicator,D6_skew,Cboe SKEW,152.37,97.1,,,backfill
+2026-12-26,indicator,D5_vix_ts,VIX / VIX3M,0.7921,2.9,,,backfill
+2026-12-26,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-26,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-26,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-26,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-26,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-26,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-26,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-26,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-26,indicator,A6_cay,cay (real-time rebuild),-0.0197,26.5,,,backfill
+2026-12-26,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-26,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-26,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-26,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-26,indicator,F1_ntfs,Near-term forward spread,0.0069,73.3,,,backfill
+2026-12-26,daily,VIX,VIX,14.82,30.6,2026-12-24,,backfill
+2026-12-26,daily,VIX / VIX3M,VIX / VIX3M,0.792,4.5,2026-12-24,,backfill
+2026-12-26,daily,SKEW,SKEW,152.37,97.3,2026-12-24,,backfill
+2026-12-26,daily,COR3M,COR3M,11.51,2.3,2026-12-24,,backfill
+2026-12-26,daily,OFR FSI,OFR FSI,-2.25,32.5,2026-12-23,,backfill
+2026-12-27,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-27,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-27,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-27,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-27,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-27,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-27,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-27,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-27,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-27,indicator,E2_ofr,OFR Financial Stress Index,-2.255,32.7,,,backfill
+2026-12-27,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-27,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-27,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-27,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-27,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-27,indicator,D6_cor3m,Implied correlation (COR3M),11.51,2.8,,,backfill
+2026-12-27,indicator,D6_skew,Cboe SKEW,152.37,97.1,,,backfill
+2026-12-27,indicator,D5_vix_ts,VIX / VIX3M,0.7921,2.9,,,backfill
+2026-12-27,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-27,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-27,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-27,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-27,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-27,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-27,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-27,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-27,indicator,A6_cay,cay (real-time rebuild),-0.0197,26.5,,,backfill
+2026-12-27,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-27,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-27,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-27,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-27,indicator,F1_ntfs,Near-term forward spread,0.0069,73.3,,,backfill
+2026-12-27,daily,VIX,VIX,14.82,30.6,2026-12-24,,backfill
+2026-12-27,daily,VIX / VIX3M,VIX / VIX3M,0.792,4.5,2026-12-24,,backfill
+2026-12-27,daily,SKEW,SKEW,152.37,97.3,2026-12-24,,backfill
+2026-12-27,daily,COR3M,COR3M,11.51,2.3,2026-12-24,,backfill
+2026-12-27,daily,OFR FSI,OFR FSI,-2.25,32.5,2026-12-23,,backfill
+2026-12-28,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-28,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-28,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-28,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-28,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-28,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-28,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-28,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-28,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-28,indicator,E2_ofr,OFR Financial Stress Index,-2.255,32.7,,,backfill
+2026-12-28,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-28,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-28,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-28,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-28,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-28,indicator,D6_cor3m,Implied correlation (COR3M),11.51,2.8,,,backfill
+2026-12-28,indicator,D6_skew,Cboe SKEW,152.37,97.1,,,backfill
+2026-12-28,indicator,D5_vix_ts,VIX / VIX3M,0.7921,2.9,,,backfill
+2026-12-28,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-28,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-28,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-28,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-28,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-28,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-28,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-28,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-28,indicator,A6_cay,cay (real-time rebuild),-0.0197,26.5,,,backfill
+2026-12-28,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-28,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-28,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-28,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-28,indicator,F1_ntfs,Near-term forward spread,0.0069,73.3,,,backfill
+2026-12-28,daily,VIX,VIX,14.82,30.6,2026-12-24,,backfill
+2026-12-28,daily,VIX / VIX3M,VIX / VIX3M,0.792,4.5,2026-12-24,,backfill
+2026-12-28,daily,SKEW,SKEW,152.37,97.3,2026-12-24,,backfill
+2026-12-28,daily,COR3M,COR3M,11.51,2.3,2026-12-24,,backfill
+2026-12-28,daily,OFR FSI,OFR FSI,-2.25,32.5,2026-12-23,,backfill
+2026-12-29,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-29,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-29,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-29,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-29,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-29,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-29,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-29,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-29,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-29,indicator,E2_ofr,OFR Financial Stress Index,-2.32,31.2,,,backfill
+2026-12-29,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-29,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-29,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-29,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-29,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-29,indicator,D6_cor3m,Implied correlation (COR3M),10.54,2.4,,,backfill
+2026-12-29,indicator,D6_skew,Cboe SKEW,152.37,97.1,,,backfill
+2026-12-29,indicator,D5_vix_ts,VIX / VIX3M,0.8121,5.3,,,backfill
+2026-12-29,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-29,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-29,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-29,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-29,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-29,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-29,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-29,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-29,indicator,A6_cay,cay (real-time rebuild),-0.0197,26.5,,,backfill
+2026-12-29,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-29,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-29,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-29,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-29,indicator,F1_ntfs,Near-term forward spread,0.0069,73.3,,,backfill
+2026-12-29,daily,VIX,VIX,14.82,30.6,2026-12-24,,backfill
+2026-12-29,daily,VIX / VIX3M,VIX / VIX3M,0.792,4.5,2026-12-24,,backfill
+2026-12-29,daily,SKEW,SKEW,152.37,97.3,2026-12-24,,backfill
+2026-12-29,daily,COR3M,COR3M,10.54,1.5,2026-12-28,,backfill
+2026-12-29,daily,OFR FSI,OFR FSI,-2.32,31.3,2026-12-24,,backfill
+2026-12-30,composite,heat,Heat,75.2,75.2,2026-10-31,,backfill
+2026-12-30,composite,stress,Stress,30.4,30.4,2026-10-31,,backfill
+2026-12-30,composite,background,Background,52.4,52.4,2026-10-31,,backfill
+2026-12-30,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,,,backfill
+2026-12-30,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,,,backfill
+2026-12-30,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,,,backfill
+2026-12-30,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,,,backfill
+2026-12-30,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,,,backfill
+2026-12-30,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,,,backfill
+2026-12-30,indicator,E2_ofr,OFR Financial Stress Index,-2.39,29.6,,,backfill
+2026-12-30,indicator,E2_nfci,Chicago Fed NFCI,-0.518,36.3,,,backfill
+2026-12-30,indicator,E1_ebp,Excess bond premium (EBP),-0.2583,23.8,,,backfill
+2026-12-30,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,,,backfill
+2026-12-30,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,,,backfill
+2026-12-30,indicator,D3_bex_ra,Risk aversion (BEX),2.7795,47.2,,,backfill
+2026-12-30,indicator,D6_cor3m,Implied correlation (COR3M),10.85,2.4,,,backfill
+2026-12-30,indicator,D6_skew,Cboe SKEW,153.73,97.3,,,backfill
+2026-12-30,indicator,D5_vix_ts,VIX / VIX3M,0.8363,16.8,,,backfill
+2026-12-30,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0541,74.8,,,backfill
+2026-12-30,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,,,backfill
+2026-12-30,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,,,backfill
+2026-12-30,indicator,C1_aligned,Aligned sentiment (rebuild),-0.4272,10.9,,,backfill
+2026-12-30,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,,,backfill
+2026-12-30,indicator,A2_npy,Net payout yield proxy,-2.2286,1.0,,,backfill
+2026-12-30,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,,,backfill
+2026-12-30,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,,,backfill
+2026-12-30,indicator,A6_cay,cay (real-time rebuild),-0.0197,26.5,,,backfill
+2026-12-30,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,,,backfill
+2026-12-30,indicator,E8_turb,Financial turbulence,1.5623,82.1,,,backfill
+2026-12-30,indicator,E8_ar,Absorption ratio,0.7835,38.3,,,backfill
+2026-12-30,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,,,backfill
+2026-12-30,indicator,F1_ntfs,Near-term forward spread,-0.0067,74.1,,,backfill
+2026-12-30,daily,VIX,VIX,15.43,34.7,2026-12-28,,backfill
+2026-12-30,daily,VIX / VIX3M,VIX / VIX3M,0.845,26.1,2026-12-28,,backfill
+2026-12-30,daily,SKEW,SKEW,153.73,97.8,2026-12-28,,backfill
+2026-12-30,daily,COR3M,COR3M,10.85,1.8,2026-12-29,,backfill
+2026-12-30,daily,OFR FSI,OFR FSI,-2.39,30.2,2026-12-25,,backfill
+2026-12-31,composite,heat,Heat,75.2,75.2,2026-10-31,,daily
+2026-12-31,composite,stress,Stress,31.9,31.9,2026-10-31,,daily
+2026-12-31,composite,background,Background,52.4,52.4,2026-10-31,,daily
+2026-12-31,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,2026-12-31,최신,daily
+2026-12-31,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,2026-10-31,발표 대기,daily
+2026-12-31,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,2026-06-30,발표 대기,daily
+2026-12-31,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,2026-12-31,최신,daily
+2026-12-31,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,2026-10-31,발표 대기,daily
+2026-12-31,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,2026-10-30,발표 대기,daily
+2026-12-31,indicator,E2_ofr,OFR Financial Stress Index,-2.321,31.2,2026-12-28,최신,daily
+2026-12-31,indicator,E2_nfci,Chicago Fed NFCI,-0.458,43.8,2026-12-25,최신,daily
+2026-12-31,indicator,E1_ebp,Excess bond premium (EBP),-0.0723,46.7,2026-11-30,최신,daily
+2026-12-31,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,2026-10-30,발표 대기,daily
+2026-12-31,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,2026-10-30,발표 대기,daily
+2026-12-31,indicator,D3_bex_ra,Risk aversion (BEX),2.6048,22.0,2026-11-30,최신,daily
+2026-12-31,indicator,D6_cor3m,Implied correlation (COR3M),11.52,2.8,2026-12-30,최신,daily
+2026-12-31,indicator,D6_skew,Cboe SKEW,149.14,95.0,2026-12-30,최신,daily
+2026-12-31,indicator,D5_vix_ts,VIX / VIX3M,0.8797,41.8,2026-12-30,최신,daily
+2026-12-31,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0409,66.6,2025-12-31,발표 대기,daily
+2026-12-31,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,2026-10-31,발표 대기,daily
+2026-12-31,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,2026-10-31,발표 대기,daily
+2026-12-31,indicator,C1_aligned,Aligned sentiment (rebuild),0.0147,50.0,2025-12-31,발표 대기,daily
+2026-12-31,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,2026-09-10,끊김,daily
+2026-12-31,indicator,A2_npy,Net payout yield proxy,-2.1407,10.3,2026-09-30,발표 대기,daily
+2026-12-31,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,2026-10-30,발표 대기,daily
+2026-12-31,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,2025-12-31,발표 대기,daily
+2026-12-31,indicator,A6_cay,cay (real-time rebuild),-0.0197,26.5,2026-09-30,발표 대기,daily
+2026-12-31,indicator,C8_margin,Margin debt / equity value,0.0018,7.8,2026-09-30,발표 대기,daily
+2026-12-31,indicator,E8_turb,Financial turbulence,1.5623,82.1,2026-10-30,발표 대기,daily
+2026-12-31,indicator,E8_ar,Absorption ratio,0.7835,38.3,2026-10-30,발표 대기,daily
+2026-12-31,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,2026-10-31,발표 대기,daily
+2026-12-31,indicator,F1_ntfs,Near-term forward spread,-0.0067,74.1,2026-12-24,최신,daily
+2026-12-31,daily,VIX,VIX,16.82,45.2,2026-12-30,최신,daily
+2026-12-31,daily,VIX / VIX3M,VIX / VIX3M,0.88,46.9,2026-12-30,최신,daily
+2026-12-31,daily,SKEW,SKEW,149.14,95.7,2026-12-30,최신,daily
+2026-12-31,daily,COR3M,COR3M,11.52,2.4,2026-12-30,최신,daily
+2026-12-31,daily,OFR FSI,OFR FSI,-2.32,31.3,2026-12-28,최신,daily
