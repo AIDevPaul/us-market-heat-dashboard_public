@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:23",
+ "updated": "2026-12-31T19:05",
  "timezone": "Asia/Seoul",
  "as_of": "2026-10-31",
  "quadrant": "과열·평온",
@@ -643,6 +643,73 @@
    "stale": false,
    "cadence": "매일, 약 2일 뒤 발표",
    "reason": ""
+  }
+ ],
+ "trajectory": [
+  {
+   "month": "2025-10",
+   "heat": 78.5,
+   "stress": 15.0
+  },
+  {
+   "month": "2025-11",
+   "heat": 77.6,
+   "stress": 29.6
+  },
+  {
+   "month": "2025-12",
+   "heat": 78.5,
+   "stress": 13.5
+  },
+  {
+   "month": "2026-01",
+   "heat": 80.0,
+   "stress": 17.0
+  },
+  {
+   "month": "2026-02",
+   "heat": 70.2,
+   "stress": 25.9
+  },
+  {
+   "month": "2026-03",
+   "heat": 60.9,
+   "stress": 64.4
+  },
+  {
+   "month": "2026-04",
+   "heat": 78.7,
+   "stress": 24.0
+  },
+  {
+   "month": "2026-05",
+   "heat": 83.2,
+   "stress": 11.5
+  },
+  {
+   "month": "2026-06",
+   "heat": 76.3,
+   "stress": 17.7
+  },
+  {
+   "month": "2026-07",
+   "heat": 74.4,
+   "stress": 19.0
+  },
+  {
+   "month": "2026-08",
+   "heat": 74.5,
+   "stress": 13.2
+  },
+  {
+   "month": "2026-09",
+   "heat": 75.0,
+   "stress": 22.6
+  },
+  {
+   "month": "2026-10",
+   "heat": 75.2,
+   "stress": 31.9
   }
  ]
 }
