@@ -517,3 +517,40 @@
 2027-01-01,daily,SKEW,SKEW,149.14,95.7,2026-12-30,최신,daily
 2027-01-01,daily,COR3M,COR3M,12.43,3.6,2026-12-31,최신,daily
 2027-01-01,daily,OFR FSI,OFR FSI,-2.38,30.4,2026-12-29,최신,daily
+2027-01-02,composite,heat,Heat,75.2,75.2,2026-10-31,,daily
+2027-01-02,composite,stress,Stress,31.9,31.9,2026-10-31,,daily
+2027-01-02,composite,background,Background,52.4,52.4,2026-10-31,,daily
+2027-01-02,indicator,A1_cape,CAPE (Shiller P/E10),3.6519,97.7,2026-12-31,최신,daily
+2027-01-02,indicator,B3_runup_share,Industry run-up share (GSY proxy),0.0226,69.0,2026-10-31,발표 대기,daily
+2027-01-02,indicator,E6_boom,Credit + asset price boom,0.0838,30.2,2026-06-30,발표 대기,daily
+2027-01-02,indicator,B1_bsadf,BSADF (PSY bubble test),-0.2785,67.8,2026-12-31,최신,daily
+2027-01-02,indicator,G1_trend,Trend break (−log P/MA10),-0.035,59.3,2026-10-31,발표 대기,daily
+2027-01-02,indicator,G3_avgcorr,Average industry correlation,0.1645,3.2,2026-10-30,발표 대기,daily
+2027-01-02,indicator,E2_ofr,OFR Financial Stress Index,-2.146,34.6,2026-12-30,최신,daily
+2027-01-02,indicator,E2_nfci,Chicago Fed NFCI,-0.458,43.8,2026-12-25,최신,daily
+2027-01-02,indicator,E1_ebp,Excess bond premium (EBP),-0.0723,46.7,2026-11-30,발표 대기,daily
+2027-01-02,indicator,D9_rv,Realized volatility (1m),-2.0909,56.4,2026-10-30,발표 대기,daily
+2027-01-02,indicator,D1_vrp,Variance risk premium (rebuild),18.0974,76.2,2026-10-30,발표 대기,daily
+2027-01-02,indicator,D3_bex_ra,Risk aversion (BEX),2.6048,22.0,2026-11-30,발표 대기,daily
+2027-01-02,indicator,D6_cor3m,Implied correlation (COR3M),12.43,3.6,2026-12-31,최신,daily
+2027-01-02,indicator,D6_skew,Cboe SKEW,148.2,93.9,2026-12-31,최신,daily
+2027-01-02,indicator,D5_vix_ts,VIX / VIX3M,0.8934,49.0,2026-12-31,최신,daily
+2027-01-02,indicator,G2_illiq,Illiquidity (−Pástor–Stambaugh),0.0409,66.6,2025-12-31,발표 대기,daily
+2027-01-02,indicator,G5_gvd,GVD proxy (top-decile weight Δ12m),0.02,82.3,2026-10-31,발표 대기,daily
+2027-01-02,indicator,A3_kp,Kelly–Pruitt B/M forecast,0.0048,72.9,2026-10-31,발표 대기,daily
+2027-01-02,indicator,C1_aligned,Aligned sentiment (rebuild),0.0147,50.0,2025-12-31,발표 대기,daily
+2027-01-02,indicator,C2_aaii,AAII bull–bear spread,0.004,35.0,2026-09-10,끊김,daily
+2027-01-02,indicator,A2_npy,Net payout yield proxy,-2.1407,10.3,2026-09-30,발표 대기,daily
+2027-01-02,indicator,B2_lppls,LPPLS bubble confidence,0.0588,67.2,2026-10-30,발표 대기,daily
+2027-01-02,indicator,A5_eqshare,Equity share in new issues,0.0778,18.1,2025-12-31,발표 대기,daily
+2027-01-02,indicator,A6_cay,cay (real-time rebuild),-0.0197,26.6,2026-09-30,발표 대기,daily
+2027-01-02,indicator,C8_margin,Margin debt / equity value,0.0018,7.9,2026-09-30,발표 대기,daily
+2027-01-02,indicator,E8_turb,Financial turbulence,1.5623,82.1,2026-10-30,발표 대기,daily
+2027-01-02,indicator,E8_ar,Absorption ratio,0.7835,38.3,2026-10-30,발표 대기,daily
+2027-01-02,indicator,F2_bearprob,Bear regime probability,0.0201,52.1,2026-10-31,발표 대기,daily
+2027-01-02,indicator,F1_ntfs,Near-term forward spread,-0.0067,74.1,2026-12-24,최신,daily
+2027-01-02,daily,VIX,VIX,17.69,50.7,2026-12-31,최신,daily
+2027-01-02,daily,VIX / VIX3M,VIX / VIX3M,0.893,55.1,2026-12-31,최신,daily
+2027-01-02,daily,SKEW,SKEW,148.2,95.1,2026-12-31,최신,daily
+2027-01-02,daily,COR3M,COR3M,12.43,3.6,2026-12-31,최신,daily
+2027-01-02,daily,OFR FSI,OFR FSI,-2.15,34.5,2026-12-30,최신,daily
